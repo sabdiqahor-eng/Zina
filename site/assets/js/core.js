@@ -166,7 +166,7 @@
       var have = t.words.filter(function (w) { return learned[w.en]; }).length;
       var cnt = have ? have + " / " + t.words.length + " yozildi" : t.words.length + " ta soʻz";
       var thumbs = t.words.slice(0, 4).map(SZ.picture).join("");
-      return '<li><a href="learn.html?mavzu=' + t.id + '">' +
+      return '<li><a href="learn.html#' + t.id + '">' +
         '<span class="n" aria-hidden="true">' + (i + 1) + "</span><b>" + t.uz + "</b>" +
         '<span class="lead-dots" aria-hidden="true"></span><span class="cnt">' + cnt + "</span>" +
         '<span class="sub"><span>' + t.note + '</span><span class="thumbs" aria-hidden="true">' + thumbs + "</span></span></a></li>";

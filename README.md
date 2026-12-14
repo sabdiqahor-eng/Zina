@@ -13,4 +13,4 @@ Lokal koʻrish uchun:
 cd site && python3 -m http.server 8000
 ```
 
-3D ruchka `site/src/pen3d.js` dan esbuild bilan yigʻiladi (`assets/js/pen3d.js`).
+Kutubxonalar (GSAP, three.js) va shriftlar CDN orqali yuklanadi.

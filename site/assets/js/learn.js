@@ -4,8 +4,10 @@
   var SZ = window.SZ;
   var $ = function (id) { return document.getElementById(id); };
 
-  var params = new URLSearchParams(location.search);
-  var topic = SZ.TOPICS.filter(function (t) { return t.id === params.get("mavzu"); })[0];
+  // The topic travels in the hash (learn.html#food): it survives every host, the artifact viewer included.
+  window.addEventListener("hashchange", function () { location.reload(); });
+  var want = location.hash.slice(1) || new URLSearchParams(location.search).get("mavzu");
+  var topic = SZ.TOPICS.filter(function (t) { return t.id === want; })[0];
 
   if (!topic) {
     $("t-lead").textContent = SZ.TOPICS.length + " ta mavzu, har birida " + SZ.TOPICS[0].words.length + " ta soʻz. Qaysi biridan boshlaysiz?";
@@ -132,7 +134,8 @@
       return "<li>" + SZ.picture(r.w) + '<div><b lang="en">' + r.w.en + "</b> <span>" + r.w.uz + "</span></div>" +
         '<em aria-label="Baho ' + r.grade + '">' + r.grade + "</em></li>";
     }).join("");
-    $("again").href = "learn.html?mavzu=" + topic.id;
+    $("again").href = "learn.html#" + topic.id;
+    $("again").onclick = function (e) { e.preventDefault(); location.reload(); };
     $("e-title").focus();
   }
 

@@ -14,7 +14,7 @@ World: the squared school exercise book (katak daftar). The page is the paper; t
 | `--graphite` / `--muted` | `#22252b` / `#4d5462` | printed text |
 | `--cover` / `--cover-deep` | `#1d6a56` / `#155443` | back cover band, header label border |
 
-Type: Golos Text (print, 400–800) and Marck Script (handwriting: headings, Uzbek words, grades, margin notes). Self-hosted in `site/assets/fonts`.
+Type: Golos Text (print, 400–800) and Marck Script (handwriting: headings, Uzbek words, grades, margin notes). Loaded from Google Fonts.
 
 ## Components
 - Cover label (logo): bordered card like the label on a notebook cover.
@@ -25,6 +25,6 @@ Type: Golos Text (print, 400–800) and Marck Script (handwriting: headings, Uzb
 
 ## Motion
 - One page-load moment: the headline is written left to right, then the lead text, the exercise and the actions follow.
-- 3D pen (three.js, `site/src/pen3d.js`) follows the active cell, wiggles on a wrong key and lifts away on the last letter. Decoration only; without WebGL nothing is lost.
+- 3D pen (three.js r160 from jsDelivr, `site/assets/js/pen3d.js`) follows the active cell, wiggles on a wrong key and lifts away on the last letter. Decoration only; without WebGL nothing is lost.
 - "Bitta soʻz, toʻrt qadam" is pinned and scrubbed with GSAP ScrollTrigger on screens ≥900×640.
 - `prefers-reduced-motion: reduce` removes the entrance, the scrub, the pen motion and the blink.
