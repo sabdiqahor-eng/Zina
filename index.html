@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three.js tezligi</title>
+<meta name="claude:search" content="O'zbek tilidagi interaktiv qo'llanma: three.js sahnasini qanday o'lchash va tezlashtirish. Jonli demoda minglab ob'ektni alohida meshlar, InstancedMesh, birlashtirilgan geometriya va BatchedMesh bilan chizib, draw call, uchburchak va kadr vaqtini solishtirasiz. To'q dengiz rangli fon, och ko'k va pushti urg'ular, kod namunalari, tekstura xotirasi kalkulyatori va keng tarqalgan xatolar ro'yxati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0d2d4d;--line:#1f4a73;--ink:#ffffff;--dim:#b4c8dc;--sky:#8fd3ff;--pink:#ff5c8a;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+a{color:var(--sky)}
+h1,h2,h3{font-weight:300;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.4vw,60px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.015em;margin-bottom:18px}
+h3{font-size:21px;font-weight:500;margin-bottom:8px}
+p{margin:0 0 14px;max-width:66ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.94);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:22px;align-items:center;height:60px}
+nav b{flex:none;font-weight:700;margin-right:auto;white-space:nowrap}
+nav b span{color:var(--pink)}
+nav .scroll{display:flex;gap:20px;font-size:15px}
+nav .scroll a{color:var(--dim);text-decoration:none}
+nav .scroll a:hover,nav .scroll a:focus-visible{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+
+/* hero: live lab */
+#lab{padding:36px 0 48px;border-bottom:1px solid var(--line)}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:26px}
+.lead p{color:var(--dim);font-size:17px;margin:0}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 340px;border:1px solid var(--line);background:#071c31}
+.stage{position:relative;min-height:480px}
+.stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.stage .tag{position:absolute;left:14px;bottom:12px;font:13px var(--mono);color:var(--dim);background:rgba(7,28,49,.8);padding:4px 8px}
+.panel{border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:18px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.big output{white-space:nowrap}
+.big output{font:300 64px/1 "Hanken Grotesk",system-ui,sans-serif;color:var(--pink);font-variant-numeric:tabular-nums}
+.big span{color:var(--dim);font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0}
+.stats div{border-top:1px solid var(--line);padding-top:6px}
+.stats dt{font-size:13px;color:var(--dim)}
+.stats dd{margin:0;font:500 18px var(--mono);font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:0}
+legend,label.l{font-size:13px;color:var(--dim);margin-bottom:6px;display:block}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button,.btn{font:500 15px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;padding:8px 10px;background:transparent;color:var(--ink);border:1px solid var(--line);cursor:pointer;transition:background .18s,border-color .18s,color .18s}
+.seg button:hover,.btn:hover{border-color:var(--sky)}
+.seg button[aria-pressed=true]{background:var(--sky);color:#0a2540;border-color:var(--sky)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--pink);height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--pink)}
+.note{font-size:13px;color:var(--dim);margin:10px 0 0}
+.why{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.why div{padding:14px 18px 0 0}
+.why b{display:block;font-weight:500;color:var(--sky);margin-bottom:4px}
+.why span{color:var(--dim);font-size:15px}
+@media(max-width:960px){.bench{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--line)}.stage{min-height:340px}.lead{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.why{grid-template-columns:1fr}.big output{font-size:52px}}
+
+/* sections */
+section.s{padding:72px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:start}
+@media(max-width:900px){.two{grid-template-columns:1fr;gap:28px}}
+.code{position:relative;background:#061827;border:1px solid var(--line)}
+.code pre{margin:0;padding:46px 18px 18px;font:13.5px/1.6 var(--mono);color:#dbe9f6}
+.code .cp{position:absolute;top:6px;right:6px;min-height:36px;font-size:13px;padding:4px 12px;background:#0a2540}
+.c{color:#6f93b5}.k{color:var(--sky)}.s1{color:#ffb3c7}
+ul.pts{padding:0;margin:0;list-style:none}
+ul.pts li{padding:12px 0;border-top:1px solid var(--line);color:var(--dim)}
+ul.pts li b{color:var(--ink);font-weight:500}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{min-height:44px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:26px 0 24px;border-top:2px solid var(--sky)}
+.steps button{all:unset;cursor:pointer;padding:14px 14px 14px 0;border-top:4px solid transparent;margin-top:-3px}
+.steps button:focus-visible{outline:2px solid var(--pink)}
+.steps button b{display:block;font-weight:500;font-size:17px}
+.steps button span{font-size:14px;color:var(--dim)}
+.steps button[aria-selected=true]{border-top-color:var(--pink)}
+.steps button[aria-selected=true] b{color:var(--pink)}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr}}
+
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:26px;background:var(--sky);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.bar.hot i{background:var(--pink)}
+.bar em{font:normal 14px var(--mono);color:var(--dim);text-align:right}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+select{width:100%;font:16px "Hanken Grotesk",system-ui,sans-serif;min-height:44px;background:#061827;color:var(--ink);border:1px solid var(--line);padding:0 10px}
+.mb{font:300 56px/1 "Hanken Grotesk",system-ui,sans-serif;color:var(--pink)}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--dim);font-size:13px;padding:8px 12px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td code{font:13px var(--mono)}
+td.bad code{color:#ffb3c7}td.ok code{color:var(--sky)}
+td:last-child{color:var(--dim)}
+footer{padding:36px 0 48px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.bar i{transition:none}}
+
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--dim)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+</head>
+<body>
+<nav><div class="wrap"><b>three.js <span>tezligi</span></b><div class="scroll"><a href="#lab">Laboratoriya</a><a href="#olchash">O'lchash</a><a href="#chizish">Draw call</a><a href="#xotira">Xotira</a><a href="#piksel">Fill rate</a><a href="#cpu">CPU</a><a href="#xatolar">Xatolar</a></div></div></nav>
+
+<header id="lab">
+ <div class="wrap">
+  <div class="lead">
+   <h1>Bir xil sahna, to'rt xil chizish usuli</h1>
+   <p>Pastdagi sahnada minglab ob'ekt bor. Usulni almashtiring va <code>renderer.info</code> nima deyishini kuzating: draw call soni 5000 dan 1 gacha tushadi, rasm esa o'zgarmaydi.</p>
+  </div>
+  <div class="bench">
+   <div class="stage" id="stage"><div class="tag" id="tag">WebGLRenderer · three r186</div></div>
+   <div class="panel">
+    <div><div class="big"><output id="oCalls">—</output><span>draw call / kadr</span></div></div>
+    <dl class="stats">
+     <div><dt>Uchburchaklar</dt><dd id="oTri">—</dd></div>
+     <div><dt>Kadr oralig'i</dt><dd id="oMs">—</dd></div>
+     <div><dt>render() CPU</dt><dd id="oCpu">—</dd></div>
+     <div><dt>Geometriyalar</dt><dd id="oGeo">—</dd></div>
+     <div><dt>Shader dasturlari</dt><dd id="oProg">—</dd></div>
+     <div><dt>Bufer piksellari</dt><dd id="oPx">—</dd></div>
+    </dl>
+    <fieldset><legend>Chizish usuli</legend>
+     <div class="seg" id="modes">
+      <button data-m="mesh" aria-pressed="true">Alohida meshlar</button>
+      <button data-m="inst" aria-pressed="false">InstancedMesh</button>
+      <button data-m="merge" aria-pressed="false">Birlashtirish</button>
+      <button data-m="batch" aria-pressed="false">BatchedMesh</button>
+     </div>
+    </fieldset>
+    <div><label class="l" for="count">Ob'ektlar soni: <b id="countV">2000</b></label><input type="range" id="count" min="100" max="5000" step="100" value="2000"></div>
+    <div class="row">
+     <label class="chk"><input type="checkbox" id="shadow"> Soyalar</label>
+     <label class="chk"><input type="checkbox" id="cap" checked> Piksel nisbati ≤ 2</label>
+    </div>
+   </div>
+  </div>
+  <p class="note">Raqamlar 30 kadr bo'yicha o'rtacha. Kadr oralig'i ekranning yangilanish chastotasidan (60 Hz da 16,7 ms) pastga tushmaydi, shuning uchun zaxirani CPU vaqti ko'rsatadi.</p>
+  <div class="why">
+   <div><b>Alohida meshlar</b><span>Har bir ob'ekt — bitta draw call. Har biri alohida kesiladi.</span></div>
+   <div><b>InstancedMesh</b><span>Bitta geometriya, ko'p matritsa. Shakl turiga bittadan chaqiruv.</span></div>
+   <div><b>Birlashtirish</b><span>Statik geometriya bitta buferga pishiriladi. Kesish hammasi-yoki-hech narsa.</span></div>
+   <div><b>BatchedMesh</b><span>Turli geometriyalar bitta material bilan; har nusxa o'zi kesiladi.</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="s" id="olchash"><div class="wrap two">
+ <div class="rv">
+  <h2>Avval o'lchang, keyin tuzating</h2>
+  <p>Taxminga emas, raqamlar ko'rsatgan joyga ishlang. WebGLRenderer'da <code>renderer.info</code> har <code>render()</code> boshida nolga tushadi, shuning uchun uni render'dan keyin o'qing.</p>
+  <ul class="pts">
+   <li><b>Soya ham hisobga kiradi.</b> Soya tashlaydigan har bir yorug'lik o'z kameradan casterlarni qayta chizadi — yuqoridagi "Soyalar"ni yoqib, calls ikki baravar oshganini ko'ring.</li>
+   <li><b>Xotira — son, bayt emas.</b> <code>memory.geometries</code> va <code>memory.textures</code> yuklanishlar sonini sanaydi va <code>dispose()</code> dan keyin kamayadi.</li>
+   <li><b>Bir kadrda bir necha render bo'lsa</b>, <code>autoReset = false</code> qiling va oxirgi render'dan keyin <code>info.reset()</code> chaqiring.</li>
+  </ul>
+ </div>
+ <div class="code rv"><button class="btn cp">Nusxa</button><pre><code><span class="k">const</span> timer = <span class="k">new</span> THREE.Timer();
+timer.connect(document); <span class="c">// yashirin tabda pauza</span>
+<span class="k">let</span> interval = 0, cpu = 0, frames = 0;
+
+<span class="k">function</span> animate() {
+  timer.update();
+  interval += timer.getDelta();
+  <span class="k">const</span> start = performance.now();
+  renderer.render(scene, camera);
+  cpu += performance.now() - start;
+  <span class="c">// render() dan KEYIN o'qing</span>
+  <span class="k">const</span> { calls, triangles } = renderer.info.render;
+  <span class="k">if</span> (++frames === 60) {
+    console.log(calls, triangles,
+      (interval / frames * 1000).toFixed(2), <span class="s1">'ms'</span>,
+      (cpu / frames).toFixed(2), <span class="s1">'ms CPU'</span>);
+    interval = cpu = frames = 0;
+  }
+}
+renderer.setAnimationLoop(animate);</code></pre></div>
+</div></section>
+
+<section class="s alt" id="chizish"><div class="wrap">
+ <div class="rv">
+  <h2>Draw call'larni kamaytirishning beshta yo'li</h2>
+  <p>Har bir ko'rinadigan mesh bitta draw call. <code>transparent</code> + <code>DoubleSide</code> uni ikkiga, ekrandagi <code>transmission</code> materiali esa barcha shaffof bo'lmagan ob'ektlarni yana bir marta chizishga majbur qiladi.</p>
+ </div>
+ <div class="steps rv" role="tablist" id="steps"></div>
+ <div class="two rv">
+  <div><h3 id="stTitle"></h3><p id="stBody" style="color:var(--dim)"></p><p id="stTrade"></p></div>
+  <div class="code"><button class="btn cp">Nusxa</button><pre><code id="stCode"></code></pre></div>
+ </div>
+</div></section>
+
+<section class="s" id="xotira"><div class="wrap two">
+ <div class="rv">
+  <h2>GPU xotirasi: hisob sizning zimmangizda</h2>
+  <p><code>info.memory.textures</code> faqat sonni beradi. RGBA8 tekstura piksel boshiga 4 bayt, mip zanjiri bilan yana ×1,333. 2048×2048 rangli xarita — taxminan 22 MB VRAM.</p>
+  <ul class="pts">
+   <li><b>KTX2 (Basis Universal)</b> GPU'da siqilgan holda qoladi: BC7/ASTC — 1 bayt/piksel, BC1/ETC1S — 0,5.</li>
+   <li><b>O'lcham.</b> 1024 tekstura 2048 likning to'rtdan biri. Ekranda qanday ko'rinsa, shunday o'lchamda tayyorlang.</li>
+   <li><b>Tozalash.</b> <code>material.dispose()</code> teksturalarni bo'shatmaydi — har birida <code>texture.dispose()</code> chaqiring.</li>
+  </ul>
+ </div>
+ <div class="rv">
+  <div class="calc">
+   <div><label class="l" for="tSize">Tekstura o'lchami</label><select id="tSize"><option>512</option><option>1024</option><option selected>2048</option><option>4096</option></select></div>
+   <div><label class="l" for="tN">Teksturalar soni</label><select id="tN"><option>1</option><option>4</option><option selected>12</option><option>40</option></select></div>
+  </div>
+  <div class="bars" id="memBars"></div>
+  <p class="note">Mipmap'lar bilan. KTX2 qatorlari GPU qo'llagan siqilgan formatga bog'liq; mos format bo'lmasa, KTX2Loader siqilmagan RGBA ga qaytadi.</p>
+ </div>
+</div></section>
+
+<section class="s alt" id="piksel"><div class="wrap two">
+ <div class="rv">
+  <h2>Fill rate piksel nisbatining kvadrati bilan o'sadi</h2>
+  <p>Chizish buferi <code>width × ratio</code> ga <code>height × ratio</code>. 3× ekran 1× ga qaraganda 9 baravar ko'p pikselni bo'yaydi. Shuning uchun nisbatni cheklang:</p>
+  <div class="code"><button class="btn cp">Nusxa</button><pre><code>renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));</code></pre></div>
+  <ul class="pts" style="margin-top:18px">
+   <li><b>Shaffof qatlamlar bir-birini rad eta olmaydi.</b> Ekran bo'ylab shaffof overlay har pikselni yana bir marta bo'yaydi. <code>renderer.info</code> buni ko'rsatmaydi — faqat kadr vaqti o'zgaradi.</li>
+   <li><b>Soya xaritalari.</b> Standart 512×512. Statik sahnada <code>shadowMap.autoUpdate = false</code> qilib, bir marta chizing.</li>
+  </ul>
+ </div>
+ <div class="rv">
+  <p style="color:var(--dim)">Hozirgi oynangiz uchun bo'yaladigan piksellar (<span id="vp"></span>):</p>
+  <div class="bars" id="pxBars"></div>
+ </div>
+</div></section>
+
+<section class="s" id="cpu"><div class="wrap two">
+ <div class="rv">
+  <h2>Sikldagi CPU ishi va shader to'xtashlari</h2>
+  <ul class="pts">
+   <li><b>Statik transformlar.</b> Har <code>render()</code> butun sahnani aylanib, matritsalarni qayta yig'adi. Qimirlamaydigan ob'ektda <code>matrixAutoUpdate = false</code> va bir marta <code>updateMatrix()</code>.</li>
+   <li><b>Raycasting.</b> <code>intersectObjects(scene.children, true)</code> o'rniga qatlam (<code>layers</code>) va aniq ro'yxat bering.</li>
+   <li><b>Siklda yangi ob'ekt yaratmang.</b> Har kadrdagi <code>new Vector3()</code> axlatga aylanadi va davriy qotishlarni beradi.</li>
+   <li><b>Shaderlarni oldindan kompilyatsiya qiling.</b> Birinchi kadrdagi to'xtashning oldini <code>await renderer.compileAsync(scene, camera)</code> oladi.</li>
+  </ul>
+ </div>
+ <div class="code rv"><button class="btn cp">Nusxa</button><pre><code><span class="c">// yuklash paytida, birinchi kadrdan oldin</span>
+<span class="k">await</span> renderer.compileAsync(scene, camera);
+
+<span class="c">// qimirlamaydigan manzara</span>
+rock.matrixAutoUpdate = <span class="k">false</span>;
+rock.updateMatrix();
+
+<span class="c">// bir marta ajratilgan, har kadr qayta ishlatiladi</span>
+<span class="k">const</span> step = <span class="k">new</span> THREE.Vector3();
+<span class="k">function</span> animate() {
+  timer.update();
+  step.subVectors(target, mesh.position)
+      .multiplyScalar(Math.min(timer.getDelta() * 2, 1));
+  mesh.position.add(step);
+  renderer.render(scene, camera);
+}
+renderer.setAnimationLoop(animate);</code></pre></div>
+</div></section>
+
+<section class="s alt" id="xatolar"><div class="wrap">
+ <h2 class="rv">Keng tarqalgan xatolar</h2>
+ <div class="rv"><table class="stack" id="errs"><thead><tr><th>Xato</th><th>To'g'risi</th><th>Nega</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<footer><div class="wrap"><span>three.js r186 tezlik qo'llanmasi asosida · demo three r186, WebGLRenderer</span><span>Batafsil profil uchun: Chrome DevTools → Performance, yoki <code>stats-gl</code></span></div></footer>
+
+<script>
+{
+const steps=[
+ ["Birlashtirish","statik geometriya","Qimirlamaydigan, bir xil materialli ko'p mesh bitta meshga aylanadi — 200 tosh, bitta chaqiruv.","Murosa: bitta bounding sphere, kesish hammasi-yoki-hech narsa. Butun daraja emas, klaster bo'yicha birlashtiring.",
+`<span class="k">import</span> * <span class="k">as</span> BufferGeometryUtils <span class="k">from</span> <span class="s1">"three/addons/utils/BufferGeometryUtils.js"</span>;
+
+<span class="k">const</span> rock = <span class="k">new</span> THREE.DodecahedronGeometry(1, 0);
+<span class="k">const</span> m = <span class="k">new</span> THREE.Matrix4();
+<span class="k">const</span> parts = [];
+<span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; 200; i++) {
+  <span class="k">const</span> g = rock.clone();
+  m.setPosition((Math.random() - .5) * 40, 0, (Math.random() - .5) * 40);
+  g.applyMatrix4(m); <span class="c">// joylashuvni uchlarga pishirish</span>
+  parts.push(g);
+}
+scene.add(<span class="k">new</span> THREE.Mesh(
+  BufferGeometryUtils.mergeGeometries(parts), material));`],
+ ["Instancing","takroriy shakl","Bitta geometriya, har nusxaga o'z matritsasi — 500 daraxt bitta chaqiruvda.","Kesish hamma nusxani o'rab olgan bitta sferani tekshiradi. Nusxalarni siljitgach: instanceMatrix.needsUpdate = true va computeBoundingSphere().",
+`<span class="k">const</span> trees = <span class="k">new</span> THREE.InstancedMesh(
+  <span class="k">new</span> THREE.ConeGeometry(.5, 2, 6), material, 500);
+<span class="k">const</span> o = <span class="k">new</span> THREE.Object3D();
+<span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; 500; i++) {
+  o.position.set((Math.random() - .5) * 40, 1, (Math.random() - .5) * 40);
+  o.rotation.y = Math.random() * 6.28;
+  o.updateMatrix();
+  trees.setMatrixAt(i, o.matrix);
+}
+scene.add(trees);`],
+ ["Batching","turli geometriya","Bir materialli turli geometriyalar umumiy buferlarga joylanadi. WEBGL_multi_draw bo'lsa — bitta chaqiruv.","InstancedMesh'dan farqli: har nusxa alohida kesiladi va saralanadi (perObjectFrustumCulled, sortObjects).",
+`<span class="k">const</span> batch = <span class="k">new</span> THREE.BatchedMesh(500, 20000, 20000, material);
+<span class="k">const</span> cone = batch.addGeometry(<span class="k">new</span> THREE.ConeGeometry(.5, 2, 6));
+<span class="k">const</span> box  = batch.addGeometry(<span class="k">new</span> THREE.BoxGeometry(1, 1, 1));
+<span class="k">const</span> m = <span class="k">new</span> THREE.Matrix4();
+<span class="k">for</span> (<span class="k">let</span> i = 0; i &lt; 500; i++) {
+  <span class="k">const</span> id = batch.addInstance(i % 2 ? cone : box);
+  m.makeTranslation((Math.random() - .5) * 40, 1, (Math.random() - .5) * 40);
+  batch.setMatrixAt(id, m);
+}
+scene.add(batch);`],
+ ["LOD","masofaga qarab","Uzoqdagi ob'ekt kamroq uchburchak yuboradi. Chaqiruvlar soni o'zgarmaydi — uchburchaklar kamayadi.","Har bir daraja bola sifatida saqlanadi; autoUpdate har render()da kamera masofasiga qarab birini ko'rsatadi.",
+`<span class="k">const</span> lod = <span class="k">new</span> THREE.LOD();
+lod.addLevel(<span class="k">new</span> THREE.Mesh(<span class="k">new</span> THREE.SphereGeometry(1, 64, 32), mat), 0);
+lod.addLevel(<span class="k">new</span> THREE.Mesh(<span class="k">new</span> THREE.SphereGeometry(1, 16, 8), mat), 12);
+lod.addLevel(<span class="k">new</span> THREE.Mesh(<span class="k">new</span> THREE.SphereGeometry(1, 8, 4), mat), 30);
+scene.add(lod);`],
+ ["Kesish","frustum culling","Kamera ko'rmaydigan mesh umuman chizilmaydi. Bu standart holatda yoniq — uni bilmasdan o'chirib qo'ymang.","Uchlarni CPU'da o'zgartirsangiz computeBoundingSphere() chaqiring. Shaderda siljitsangiz, faqat o'sha meshda frustumCulled = false.",
+`<span class="c">// CPU'da uchlarni o'zgartirgandan keyin</span>
+geometry.attributes.position.needsUpdate = <span class="k">true</span>;
+geometry.computeBoundingSphere();
+
+<span class="c">// uchlarni shader siljitadigan bitta mesh uchun</span>
+wavyMesh.frustumCulled = <span class="k">false</span>;
+
+<span class="c">// YO'Q: butun sahnada o'chirish</span>
+<span class="c">// scene.traverse(c => c.frustumCulled = false);</span>`]
+];
+const st=document.getElementById('steps');
+st.innerHTML=steps.map((s,i)=>`<button role="tab" id="tab${i}" aria-selected="${i==0}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join('');
+const showStep=i=>{const s=steps[i];stTitle.textContent=s[0];stBody.textContent=s[2];stTrade.textContent=s[3];stCode.innerHTML=s[4];st.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-selected',j==i))};
+st.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showStep([...st.children].indexOf(b))});
+st.addEventListener('keydown',e=>{const bs=[...st.children],i=bs.indexOf(document.activeElement);if(i<0)return;const d=e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0;if(d){const n=(i+d+bs.length)%bs.length;bs[n].focus();showStep(n)}});
+showStep(0);
+
+const mb=v=>v>=100?v.toFixed(0):v.toFixed(1);
+const fmts=[["RGBA8","PNG/JPEG",4],["KTX2 BC7/ASTC","UASTC",1],["KTX2 BC1/ETC1S","ETC1S",.5]];
+const memDraw=()=>{const s=+tSize.value,n=+tN.value,vals=fmts.map(f=>s*s*f[2]*4/3*n/1048576),mx=vals[0];
+ memBars.innerHTML=`<div class="mb">${mb(vals[0])} MB</div><p class="note" style="margin:0 0 10px">${n} ta ${s}×${s} tekstura, siqilmagan</p>`+fmts.map((f,i)=>`<div class="bar ${i?'':'hot'}"><span>${f[0].replace('KTX2 ','')}</span><i style="width:${vals[i]/mx*100}%"></i><em>${mb(vals[i])} MB</em></div>`).join('')};
+tSize.onchange=tN.onchange=memDraw;memDraw();
+
+const pxDraw=()=>{const w=innerWidth,h=innerHeight,rs=[1,1.5,2,3],mx=w*h*9;vp.textContent=`${w}×${h} CSS piksel, qurilma nisbati ${devicePixelRatio}`;
+ pxBars.innerHTML=rs.map(r=>{const p=w*h*r*r;return`<div class="bar ${r>2?'hot':''}"><span>${r}×</span><i style="width:${p/mx*100}%"></i><em>${(p/1e6).toFixed(1)} M</em></div>`}).join('')};
+addEventListener('resize',pxDraw);pxDraw();
+
+const errs=[
+ ["requestAnimationFrame(animate)","renderer.setAnimationLoop(animate)","WebXR sessiyasi faqat setAnimationLoop callback'ini ishlatadi."],
+ ["new THREE.Clock()","new THREE.Timer()","Clock r183 da eskirgan; getElapsedTime() ichida getDelta() chaqiradi."],
+ ["info o'qish → render()","render() → info o'qish","Hisoblagichlar render() boshida nolga tushadi."],
+ ["renderer.compile(scene, camera)","await renderer.compileAsync(scene, camera)","compile() darhol qaytadi, birinchi kadr baribir kutadi."],
+ ["THREE.PCFSoftShadowMap","THREE.PCFShadowMap","r182 da eskirgan, ogohlantirish bilan PCF ga qaytadi."],
+ ["mesh.material.dispose()","+ har teksturada texture.dispose()","Material teksturalarni bo'shatmaydi."],
+ ["gltf.scene.dispose()","scene.traverse(...) bilan har birini","Object3D.dispose() bolalarga, geometriyaga tegmaydi."],
+ ["intersectObjects(scene.children, true)","layers.set(1); intersectObjects(pickables, false)","Rekursiv chaqiruv har hodisada butun sahnani aylanadi."],
+ ["frustumCulled = false hammaga","computeBoundingSphere()","Kesishni o'chirish har kadrda hammasini chizadi."],
+ ["position.add(new Vector3(...)) siklda","Vektorni sikldan tashqarida bir marta yarating","Har kadrdagi ajratish GC qotishlarini beradi."],
+ ["webgpu: info.render.calls","info.render.drawCalls","WebGPU'da render.calls — boshidan beri render o'tishlari."]
+];
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+document.querySelector('#errs tbody').innerHTML=errs.map(e=>`<tr><td class="bad"><code>${esc(e[0])}</code></td><td class="ok"><code>${esc(e[1])}</code></td><td>${esc(e[2])}</td></tr>`).join('');
+
+document.addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Nusxalandi'}catch{b.textContent='Ruxsat yo\'q'}setTimeout(()=>b.textContent='Nusxa',1600)});
+
+const rvObs=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rvObs.unobserve(x.target)}}),{rootMargin:'0px 0px -12% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.previousElementSibling?.classList.contains('rv')?0.08:0)+'s';rvObs.observe(el)});
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+const stage = document.getElementById('stage');
+const $ = id => document.getElementById(id);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+stage.prepend(renderer.domElement);
+$('tag').textContent = `WebGLRenderer · three r${THREE.REVISION}`;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x071c31);
+scene.fog = new THREE.Fog(0x071c31, 45, 95);
+scene.add(new THREE.HemisphereLight(0xcfeaff, 0x0a2540, 1.4));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(18, 30, 12);
+sun.shadow.mapSize.set(1024, 1024);
+Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, far: 90 });
+sun.shadow.camera.updateProjectionMatrix();
+scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(40, 48), new THREE.MeshStandardMaterial({ color: 0x0d2d4d, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+ground.matrixAutoUpdate = false;
+ground.updateMatrix();
+scene.add(ground);
+
+const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 200);
+const material = new THREE.MeshStandardMaterial({ color: 0x8fd3ff, roughness: .55, metalness: .1 });
+const shapes = [new THREE.BoxGeometry(1, 1, 1), new THREE.ConeGeometry(.6, 1.6, 8)];
+const hot = new THREE.MeshStandardMaterial({ color: 0xff5c8a, roughness: .5 });
+
+// deterministic layout: phyllotaxis disc, so every mode draws the same picture
+const MAX = 5000, mats = [];
+{
+  const o = new THREE.Object3D();
+  for (let i = 0; i < MAX; i++) {
+    const r = 1.6 + Math.sqrt(i) * 0.5, a = i * 2.39996;
+    const h = 0.6 + ((i * 7919) % 13) / 13 * 1.4;
+    o.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r);
+    o.rotation.set(0, a, 0);
+    o.scale.set(.8, h, .8);
+    o.updateMatrix();
+    mats.push(o.matrix.clone());
+  }
+}
+const world = new THREE.Group();
+scene.add(world);
+const centre = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 0), hot);
+centre.position.y = 1.4;
+centre.castShadow = true;
+scene.add(centre);
+
+let mode = 'mesh', count = 2000;
+function dispose(obj) {
+  obj.traverse(c => { if (c.geometry && !shapes.includes(c.geometry)) c.geometry.dispose(); if (c.isBatchedMesh || c.isInstancedMesh) c.dispose(); });
+}
+function build() {
+  for (const c of [...world.children]) { world.remove(c); dispose(c); }
+  const shadow = $('shadow').checked;
+  const add = m => { m.castShadow = shadow; world.add(m); return m; };
+  if (mode === 'mesh') {
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(shapes[i % 2], material);
+      m.matrixAutoUpdate = false;
+      m.matrix.copy(mats[i]);
+      add(m);
+    }
+  } else if (mode === 'inst') {
+    for (let s = 0; s < 2; s++) {
+      const n = Math.ceil((count - s) / 2);
+      const im = new THREE.InstancedMesh(shapes[s], material, n);
+      for (let j = 0; j < n; j++) im.setMatrixAt(j, mats[j * 2 + s]);
+      im.computeBoundingSphere();
+      add(im);
+    }
+  } else if (mode === 'merge') {
+    const parts = [];
+    for (let i = 0; i < count; i++) parts.push(shapes[i % 2].clone().applyMatrix4(mats[i]));
+    add(new THREE.Mesh(mergeGeometries(parts), material));
+    parts.forEach(p => p.dispose());
+  } else {
+    const v = shapes.reduce((n, g) => n + g.attributes.position.count, 0) ;
+    const idx = shapes.reduce((n, g) => n + g.index.count, 0);
+    const b = new THREE.BatchedMesh(count, v, idx, material);
+    const ids = shapes.map(g => b.addGeometry(g));
+    for (let i = 0; i < count; i++) b.setMatrixAt(b.addInstance(ids[i % 2]), mats[i]);
+    add(b);
+  }
+  sun.castShadow = shadow;
+  centre.castShadow = shadow;
+  renderer.shadowMap.needsUpdate = true;
+  samples = 0; acc.interval = acc.cpu = 0;
+}
+
+function resize() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setPixelRatio($('cap').checked ? Math.min(devicePixelRatio, 2) : devicePixelRatio);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  const b = renderer.getDrawingBufferSize(new THREE.Vector2());
+  $('oPx').textContent = `${(b.x * b.y / 1e6).toFixed(2)} M`;
+}
+const ro = new ResizeObserver(resize);
+ro.observe(stage);
+
+// UI
+$('modes').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  mode = b.dataset.m;
+  $('modes').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  build();
+});
+let t;
+$('count').addEventListener('input', e => { count = +e.target.value; $('countV').textContent = count; clearTimeout(t); t = setTimeout(build, 120); });
+$('shadow').addEventListener('change', build);
+$('cap').addEventListener('change', resize);
+
+// loop with averaged numbers
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const acc = { interval: 0, cpu: 0 };
+let samples = 0, last = performance.now(), angle = 0.6;
+const fmt = n => n.toLocaleString('uz-UZ').replace(/,/g, ' ');
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .1); last = now;
+  if (!reduce.matches) angle += dt * 0.08;
+  camera.position.set(Math.cos(angle) * 40, 22, Math.sin(angle) * 40);
+  camera.lookAt(0, -5, 0);
+  centre.rotation.y += reduce.matches ? 0 : dt * .6;
+  const s = performance.now();
+  renderer.render(scene, camera);
+  acc.cpu += performance.now() - s;
+  acc.interval += dt;
+  const info = renderer.info;
+  $('oCalls').textContent = fmt(info.render.calls);
+  $('oTri').textContent = fmt(info.render.triangles);
+  $('oGeo').textContent = info.memory.geometries;
+  $('oProg').textContent = info.programs.length;
+  if (++samples === 30) {
+    $('oMs').textContent = (acc.interval / samples * 1000).toFixed(1) + ' ms';
+    $('oCpu').textContent = (acc.cpu / samples).toFixed(2) + ' ms';
+    samples = 0; acc.interval = acc.cpu = 0;
+  }
+}
+build();
+resize();
+await renderer.compileAsync(scene, camera);
+const vis = new IntersectionObserver(([e]) => { last = performance.now(); renderer.setAnimationLoop(e.isIntersecting ? frame : null); });
+vis.observe(stage);
+</script>
+</body>
+</html>
