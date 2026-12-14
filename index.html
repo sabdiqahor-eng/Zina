@@ -14,16 +14,16 @@
    SHRIFT: Bricolage Grotesque (sarlavha) + Onest (matn). «Doska» mavzusida Patrick Hand.
    HARAKAT: bitta hero lahzasi (3D kitob va harf-koshinlar), skrollda zina kamerasi; qolgani — javobga mos qisqa harakat. */
 :root{color-scheme:light dark;
---bg:light-dark(#EEF3F9,#0B1330);--card:light-dark(#FFFFFF,#131D45);--ink:light-dark(#1B2433,#ECF0FA);--mut:light-dark(#667085,#A4ADCC);
---line:light-dark(#DCE3EE,#26325E);--soft:light-dark(#E8EEF6,#1A2552);--raise:light-dark(#F7F9FC,#16214D);
---lapis:#2F7BEA;--firuza:#2DB7A8;--oltin:#F2B640;--marjon:#E0607E;
---pri:light-dark(#2F7BEA,#4B93F5);--pri-ink:#FFFFFF;--ring:light-dark(#2F7BEA,#7FB3FF);
---ok:light-dark(#2E9E57,#5FD68A);--bad:light-dark(#D24860,#FF8197);
---shadow:light-dark(0 1px 0 #1B24330a,0 24px 48px -32px #3A4A6A66,0 1px 0 #0004,0 24px 48px -28px #000c);
---stage:#E6EDF7;--stage2:#FFFFFF;--stone:#C9D2DF;--stage-floor:#DFE6F0;--glow-lo:#5CC46F;--glow-hi:#F2B640;
---A1:#45B36B;--A2:#2D9CDB;--B1:#7B6FE0;--B2:#EE9A2E;--C1:#E0607E;--V:#C08A3E;--M:#14A39A;
+--bg:light-dark(#F3F4F8,#0A1030);--card:light-dark(#FFFFFF,#111A45);--ink:light-dark(#131C4A,#ECEEF8);--mut:light-dark(#5A6286,#A2A9D0);
+--line:light-dark(#DFE2EE,#243066);--soft:light-dark(#EAECF4,#18225A);--raise:light-dark(#F8F9FC,#152052);
+--lapis:#1F3A93;--firuza:#17A3A0;--oltin:#E2A93B;--marjon:#D9534F;
+--pri:light-dark(#18266B,#E8B24A);--pri-ink:light-dark(#FFFFFF,#0A1030);--ring:light-dark(#17A3A0,#4FD8CF);
+--ok:light-dark(#0C8571,#43D3B9);--bad:light-dark(#C43F3B,#FF8079);
+--shadow:light-dark(0 1px 0 #131C4A0a,0 24px 48px -32px #131C4A55,0 1px 0 #0004,0 24px 48px -28px #000c);
+--stage:#081034;--stage2:#1B2C7A;--stone:#2B3C86;--stage-floor:#0E1747;--glow-lo:#22C3BC;--glow-hi:#F2B544;
+--A1:#139A97;--A2:#2C78D2;--B1:#5A4FCF;--B2:#D9822B;--C1:#BF3E5C;--V:#957636;--M:#0E7A6E;
 --r-lg:28px;--r-md:18px;--r-sm:12px;
---ease:cubic-bezier(0.22,1,0.36,1);--ease-io:cubic-bezier(.65,0,.35,1);--dur:520ms;
+--ease:cubic-bezier(.22,.8,.24,1);--ease-io:cubic-bezier(.65,0,.35,1);
 --disp:'Bricolage Grotesque','Onest',system-ui,sans-serif;--text:'Onest',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -268,121 +268,19 @@ td small{color:var(--mut)}
   .bx{padding:7px 10px;flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap}.bx b{font-size:16px}.bx i{display:none}
   .gm{grid-template-columns:1fr}.gc{min-height:150px}.legend p{display:none}}
 @media(max-width:400px){.step .nm{white-space:normal}.tools select{flex:1 1 40%}.chips{gap:6px}.step{padding:10px 9px}.step .lb{font-size:15px;gap:6px}.step .nm{font-size:11px}.st{padding:12px 12px}.bx small{font-size:11.5px}.cta{gap:10px}}
-/* =====================================================================
-   v2 — "Yorug' zina" qatlami (namuna rasm asosida): och ko'kish fon, loydek yumshoq 3D bloklar,
-   pastki 3D qirrali kartalar. Faqat ko'rinish: ID, class va data-* lar o'zgarmagan.
-   Barcha harakat bitta egri chiziqda: --ease = cubic-bezier(0.22, 1, 0.36, 1), --dur = 520ms.
-   ===================================================================== */
-body{background:radial-gradient(70% 50% at 85% 0%,light-dark(#E3EEFB,#13224A),transparent 70%),radial-gradient(60% 40% at 0% 30%,light-dark(#EEF1FB,#111B40),transparent 70%),var(--bg)}
-/* 3D plitka: ustki yaltiroq chiziq + pastki qirra-soya */
-.tile3d,.st,.bx,.step,#tabs button,#learnBox .done .row button,#begin,.gc,.bkc{--edge:light-dark(#D3DBE7,#0A1230);--lift:0px}
-.st,.bx,.step,#tabs button{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--soft)));border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 light-dark(#FFFFFF,#ffffff14),0 var(--d,4px) 0 var(--edge),0 calc(var(--d,4px) + 10px) 22px -14px light-dark(#3A4A6A55,#000);
-  transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color .3s,background-color .3s,opacity var(--dur) var(--ease)}
-
-/* ---- 1-sahifa: yuqoridagi pill-kartalar ---- */
-.stats{border:0;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(14px,2.2vw,24px)}
-.st{border-radius:16px;padding:12px 16px 13px 52px;min-height:64px}
-.st+.st::before{display:none}
-.st::after{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:22px;line-height:1;filter:saturate(1.1)}
-.st:nth-child(1)::after{content:"🔁"}.st:nth-child(2)::after{content:"⭐"}.st:nth-child(3)::after{content:"🔥"}.st:nth-child(4)::after{content:"⏱️"}
-.st b{font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
-.st span{margin-top:3px;font-size:13px}
-
-/* ---- 1-sahifa: yorug' 3D zina sahnasi ---- */
-.stage{background:radial-gradient(60% 55% at 80% 15%,light-dark(#FFFFFF,#1C2C66) 0,transparent 70%),linear-gradient(180deg,light-dark(#F7FAFE,#14204D),light-dark(#E6EDF7,#0C1638));
-  box-shadow:inset 0 0 0 1px light-dark(#DCE4EF,#ffffff14),0 30px 60px -40px light-dark(#3A4A6A88,#000)}
-.stage::before{opacity:1;background:
-  radial-gradient(closest-side,light-dark(#FFFFFFee,#ffffff10),transparent) 8% 78%/180px 70px no-repeat,
-  radial-gradient(closest-side,light-dark(#FFFFFFdd,#ffffff0c),transparent) 92% 30%/220px 80px no-repeat,
-  radial-gradient(closest-side,light-dark(#FFFFFFcc,#ffffff0a),transparent) 70% 70%/160px 60px no-repeat;-webkit-mask-image:none;mask-image:none}
-.legend{color:var(--ink)}.legend p{color:var(--mut)}
-.lbls span{background:light-dark(#FFFFFFe6,#0B1534d9);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 14px -8px #3A4A6A66;font-weight:700}
-.lbls span.on{background:var(--pri);color:#fff;border-color:transparent}
-/* pastki interval kartalari */
-.boxes{gap:8px}
-.bx{border-radius:14px;padding:9px 12px 11px}
-.bx b{font-size:20px;font-weight:800}
-.bx:hover:not(:disabled){transform:translateY(-3px);--d:6px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--soft)))}
-.bx:active:not(:disabled){transform:translateY(3px);--d:1px}
-.bx.on{border-color:var(--ink);--edge:light-dark(#9AA8BE,#000);transform:translateY(-2px)}
-.bx i{background:linear-gradient(90deg,var(--glow-lo),var(--glow-hi))}
-
-/* ---- 2-sahifa: daraja tugmalari — hajmli 3D bloklar ---- */
-.chips{gap:10px}
-.step{--edge:color-mix(in srgb,var(--c) 34%,light-dark(#C9D2E0,#0A1230));--d:5px;border-radius:16px;padding:12px 13px 14px;overflow:visible;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--card)),color-mix(in srgb,var(--c) 14%,var(--card)));
-  border-color:color-mix(in srgb,var(--c) 22%,var(--line))}
-.step::before{content:"";position:absolute;left:12px;right:12px;top:5px;height:6px;border-radius:6px;background:linear-gradient(180deg,#ffffffb0,#ffffff00);pointer-events:none;opacity:light-dark(1,.25)}
-.step:hover:not(:disabled){transform:translateY(-4px);--d:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,var(--card)),color-mix(in srgb,var(--c) 17%,var(--card)));box-shadow:inset 0 1px 0 #fff,0 var(--d) 0 var(--edge),0 22px 28px -16px color-mix(in srgb,var(--c) 55%,transparent)}
-.step:active:not(:disabled){transform:translateY(4px);--d:1px;transition-duration:.12s}
-.step .lb{font-weight:800}
-.step .lb i{width:11px;height:11px;box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 22%,transparent)}
-.step .nm{color:light-dark(#4A5468,#C2C8DE);font-weight:600;font-variant-numeric:tabular-nums}
-.step .bar{background:color-mix(in srgb,var(--c) 14%,var(--soft))}
-.step.on{border-color:var(--c);--edge:color-mix(in srgb,var(--c) 70%,#1B2433);
-  box-shadow:inset 0 1px 0 #fff,0 0 0 2px color-mix(in srgb,var(--c) 40%,transparent),0 var(--d) 0 var(--edge),0 20px 30px -16px color-mix(in srgb,var(--c) 60%,transparent);
-  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 12%,var(--card)),color-mix(in srgb,var(--c) 22%,var(--card)))}
-
-/* ---- 2-sahifa: menyu — interval kartalari bilan bir xil til ---- */
-nav{background:color-mix(in srgb,var(--bg) 84%,transparent)}
-#tabs{background:transparent;padding:2px 2px 8px;gap:8px;overflow-x:auto;overflow-y:visible}
-#tabs .ind{display:none}
-#tabs button{--d:4px;border-radius:14px;min-height:44px;padding:0 18px;color:var(--ink)}
-#tabs button:hover:not(:disabled){transform:translateY(-2px);--d:6px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--soft)))}
-#tabs button:active:not(:disabled){transform:translateY(3px);--d:1px;transition-duration:.12s}
-#tabs button.on,#tabs.ready button.on{color:#fff;border-color:transparent;--edge:light-dark(#1E5FC4,#0B2A66);
-  background:linear-gradient(180deg,light-dark(#4B93F5,#3A7EE6),light-dark(#2F7BEA,#2A64C4));
-  box-shadow:inset 0 1px 0 #ffffff66,0 var(--d) 0 var(--edge),0 16px 26px -12px #2F7BEA88}
-
-/* ---- 2-sahifa: "Bugun uchun hammasi tayyor" va 3D tugmalar ---- */
-#learnBox .done{padding-top:8px}
-#learnBox .done::before{content:"";display:block;width:76px;height:76px;margin:0 auto 6px;border-radius:20px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/42px no-repeat,linear-gradient(180deg,#7BD88A,#45B36B);
-  box-shadow:inset 0 2px 0 #ffffff80,0 7px 0 #2E8A4E,0 22px 30px -14px #45B36B;animation:floaty 4.2s var(--ease-io) infinite}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-#learnBox .done .big{margin-top:14px}
-#learnBox .done .row{gap:12px}
-#learnBox .done .row button,#begin,.pri{--d:5px;border-radius:14px;min-height:50px;padding:0 22px;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background-color .3s}
-#learnBox .done .row button:not(.pri){background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 90%,var(--soft)));border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 #fff,0 var(--d) 0 light-dark(#D3DBE7,#0A1230),0 16px 22px -14px #3A4A6A66}
-.pri,#learnBox .done .row button.pri{color:#fff;background:linear-gradient(180deg,light-dark(#4B93F5,#3A7EE6),light-dark(#2F7BEA,#2A64C4));
-  box-shadow:inset 0 1px 0 #ffffff66,0 var(--d) 0 light-dark(#1E5FC4,#0B2A66),0 18px 26px -14px #2F7BEA99}
-.pri:hover:not(:disabled),#learnBox .done .row button:hover:not(:disabled),#begin:hover:not(:disabled){transform:translateY(-3px);--d:8px}
-.pri:active:not(:disabled),#learnBox .done .row button:active:not(:disabled),#begin:active:not(:disabled){transform:translateY(4px);--d:1px;transition-duration:.12s}
-.box{border-radius:24px;box-shadow:inset 0 1px 0 light-dark(#fff,#ffffff10),0 6px 0 light-dark(#E1E7F0,#0A1230),0 30px 50px -34px light-dark(#3A4A6A88,#000)}
-.jump{background:linear-gradient(180deg,light-dark(#4B93F5,#3A7EE6),light-dark(#2F7BEA,#2A64C4));color:#fff;box-shadow:inset 0 1px 0 #ffffff66,0 5px 0 light-dark(#1E5FC4,#0B2A66),0 18px 30px -14px #2F7BEA99}
-.jump i{background:#ffffff2e}
-
-.gc[data-g=pair]{--g:#3E86EE}.gc[data-g=speed]{--g:#3FAE62}.gc[data-g=verb]{--g:#E39A2C}.gc[data-g=vrace]{--g:#7D72DE}
-.gc{--d:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--g) 82%,#fff),var(--g));box-shadow:inset 0 1px 0 #ffffff70,0 var(--d) 0 color-mix(in srgb,var(--g) 70%,#1B2433),0 24px 34px -20px var(--g);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
-.gc:hover:not(:disabled){background:linear-gradient(180deg,color-mix(in srgb,var(--g) 82%,#fff),var(--g));transform:translateY(-4px);--d:9px}
-.gc:active:not(:disabled){transform:translateY(5px);--d:1px;transition-duration:.12s}
-.gc p{color:#ffffffe0}
-
-/* ---- Kalibratsiyalangan kirish: zina yo'nalishida (pastdan yuqoriga) translateY + scale + opacity ---- */
-@media (prefers-reduced-motion:no-preference){
-  .js .levels.rv{opacity:1;transform:none}
-  .js #track:not(.zin-seen) .bx,.js .levels:not(.seen) .step{opacity:0;transform:translateY(16px) scale(.96)}
-  .js #track:not(.settled) .bx,.js .levels:not(.settled) .step{transition-delay:var(--sd,0ms)}
-  .bx:nth-child(2),.step:nth-child(2){--sd:60ms}.bx:nth-child(3),.step:nth-child(3){--sd:115ms}.bx:nth-child(4),.step:nth-child(4){--sd:165ms}
-  .bx:nth-child(5),.step:nth-child(5){--sd:210ms}.bx:nth-child(6),.step:nth-child(6){--sd:250ms}.bx:nth-child(7),.step:nth-child(7){--sd:290ms}
-  .bx:nth-child(8){--sd:330ms}.bx:nth-child(9){--sd:370ms}
-  /* bo'lim almashganda: ichidagi bloklar navbatma-navbat joylashadi (faqat almashish paytida, mashq ichida emas) */
-  .pane.on{animation:none}
-  .pane.enter :is(.box>*:not(#after),.gm>*,.books>*,#bkLv,.tools,#dcount,table,.more,.reader,.fbar,#gameArea>.hint,#bookArea>.sub,#bookArea>.hint){animation:stepIn var(--dur) var(--ease) both;animation-delay:var(--pd,0ms)}
-  .pane.enter :is(.box,.gm,.books)>:nth-child(2){--pd:60ms}.pane.enter :is(.box,.gm,.books)>:nth-child(3){--pd:115ms}.pane.enter :is(.box,.gm,.books)>:nth-child(4){--pd:165ms}
-  .pane.enter :is(.box,.gm,.books)>:nth-child(5){--pd:210ms}.pane.enter :is(.box,.gm,.books)>:nth-child(6){--pd:250ms}.pane.enter :is(.box,.gm,.books)>:nth-child(n+7){--pd:290ms}
-  .pane.enter .sets>div:nth-child(n+2){--pd:60ms}.pane.enter .sets>div:nth-child(n+3){--pd:115ms}.pane.enter .sets>div:nth-child(n+4){--pd:165ms}.pane.enter .sets>div:nth-child(n+5){--pd:210ms}
-  .pane.enter .start>*:nth-child(2){--pd:60ms}.pane.enter .start>*:nth-child(3){--pd:115ms}.pane.enter .start>*:nth-child(4){--pd:165ms}.pane.enter .start>*:nth-child(5){--pd:210ms}
-  .pane.enter .start>*{animation:stepIn var(--dur) var(--ease) both;animation-delay:var(--pd,0ms)}
-  .pane.enter #dcount{--pd:60ms}.pane.enter table{--pd:115ms}.pane.enter .more{--pd:165ms}
-}
-@keyframes stepIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.st:nth-child(n+3){border-top:1px solid var(--line)}.st{padding-left:46px}.st::after{left:12px;font-size:20px}
-  #tabs{gap:6px}#tabs button{padding:0 12px}}
-@media(max-width:520px){#tabs{justify-content:flex-start}#tabs button{padding:0 11px;font-size:14px}}
+/* ---------- 3D zina sahnasi (namuna rasm uslubi): yorug' osmon, suzib turuvchi tosh pog'onalar ---------- */
+.stage.s3{background:radial-gradient(70% 60% at 78% 8%,#FFFFFF 0,transparent 70%),linear-gradient(180deg,#F4F7FC 0%,#E7EDF6 100%);box-shadow:0 30px 60px -42px #131C4A88,inset 0 0 0 1px #DCE3EE}
+.stage.s3::before{display:none}
+.stage.s3 #stair3d,.stage.s3 #lbls{display:none!important}
+.stage #stairX{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s var(--ease)}
+.stage.s3 #stairX{opacity:1}
+.stage.s3 .legend{color:var(--ink)}.stage.s3 .legend p{color:var(--mut)}
+.lbl3{position:absolute;inset:0;pointer-events:none;z-index:1}
+.lbl3 span{position:absolute;left:0;top:0;display:flex;flex-direction:column;line-height:1.15;white-space:nowrap;color:#1B2433;text-shadow:0 1px 0 #ffffffcc,0 0 10px #ffffff}
+.lbl3 small{font:500 12.5px var(--text);color:#4A5470}
+.lbl3 b{font:800 15px var(--disp);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.lbl3 span.on b{color:#2557D6}
+@media(max-width:720px){.lbl3 small{font-size:11px}.lbl3 b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -1092,16 +990,6 @@ new MutationObserver(rs=>{if(rs.some(r=>r.target.tagName==='BUTTON'))place()}).o
 new ResizeObserver(()=>{first=true;place()}).observe(tabs);
 document.fonts&&document.fonts.ready.then(()=>{first=true;place()});
 
-/* bo'lim almashganda kalibratsiyalangan kirish: .enter faqat almashish paytida turadi (mashq ichidagi qayta chizishlarda emas) */
-document.querySelectorAll('.pane').forEach(pn=>{let was=pn.classList.contains('on'),tm=0;
-  new MutationObserver(()=>{const on=pn.classList.contains('on');if(on&&!was){pn.classList.add('enter');clearTimeout(tm);tm=setTimeout(()=>pn.classList.remove('enter'),1100)}was=on})
-    .observe(pn,{attributes:true,attributeFilter:['class']})});
-/* 1-sahifa interval kartalari va 2-sahifa daraja bloklari: ko'rinishga kirganda bir xil ritmda ko'tariladi */
-{const tr=document.getElementById('track'),lv=document.querySelector('.levels');
-  const settle=el=>setTimeout(()=>el.classList.add('settled'),1100);
-  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('zin-seen');settle(e.target);io.unobserve(e.target)}}),{threshold:.15});io.observe(tr)}else{tr.classList.add('zin-seen','settled')}
-  const mo=new MutationObserver(()=>{if(lv.classList.contains('seen')){settle(lv);mo.disconnect()}});mo.observe(lv,{attributes:true,attributeFilter:['class']})}
-
 /* skroll progressi — GSAP bo'lmasa ham */
 const hero=document.querySelector('.hero');let manual=true;
 const prog=()=>{if(!manual)return;const r=hero.getBoundingClientRect();HeroFX.scroll=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)))};
@@ -1158,7 +1046,7 @@ async function start(){
   const canvasTex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
 
   /* muqova va sahifa bloki */
-  const cover=new THREE.Mesh(new THREE.BoxGeometry(4.5,.12,3.05),[mat(0xE2A93B,{metalness:.4,roughness:.35}),mat(0xE2A93B,{metalness:.4,roughness:.35}),mat(0x2F7BEA,{roughness:.6}),mat(0x1E5FC4),mat(0xE2A93B,{metalness:.4,roughness:.35}),mat(0xE2A93B,{metalness:.4,roughness:.35})]);
+  const cover=new THREE.Mesh(new THREE.BoxGeometry(4.5,.12,3.05),[mat(0xE2A93B,{metalness:.4,roughness:.35}),mat(0xE2A93B,{metalness:.4,roughness:.35}),mat(0x1F3A93,{roughness:.6}),mat(0x16296e),mat(0xE2A93B,{metalness:.4,roughness:.35}),mat(0xE2A93B,{metalness:.4,roughness:.35})]);
   cover.position.y=-.06;book.add(cover);
   const paper=0xF6F4EE,edge=mat(0xE9E4D8,{roughness:.9});
   for(const s of [-1,1]){const blk=new THREE.Mesh(new THREE.BoxGeometry(2.08,.2,2.78),[edge,edge,mat(paper,{roughness:.9}),edge,edge,edge]);blk.position.set(s*1.08,.1,0);book.add(blk)}
@@ -1171,16 +1059,16 @@ async function start(){
     g.translate(s*1.02,0,0);for(let i=0;i<p.count;i++){const t=Math.abs(p.getX(i))/2.04;p.setY(i,.34*Math.sin(Math.PI*Math.min(1,t))*(1-.25*t))}
     g.computeVertexNormals();const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:pageTex(s<0?11:29),roughness:.85,side:THREE.DoubleSide}));m.position.y=.205;book.add(m)}
   /* yumshoq soya */
-  const sh=new THREE.Mesh(new THREE.PlaneGeometry(7,5),new THREE.MeshBasicMaterial({map:canvasTex(256,256,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(58,74,106,.32)');g.addColorStop(1,'rgba(58,74,106,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}),transparent:true,depthWrite:false,toneMapped:false}));
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(7,5),new THREE.MeshBasicMaterial({map:canvasTex(256,256,(x,w,h)=>{const g=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);g.addColorStop(0,'rgba(10,16,60,.42)');g.addColorStop(1,'rgba(10,16,60,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}),transparent:true,depthWrite:false,toneMapped:false}));
   sh.rotation.x=-Math.PI/2;sh.position.y=-.13;book.add(sh);
 
   /* harf-koshinlar: "WORD BY WORD" (so'zma-so'z) — pastdan yuqoriga spiral zina bo'ylab o'qiladi */
-  const PHR='WORD BY WORD',GL=[[0x5CC46F,'#FFFFFF'],[0xF2B640,'#FFFFFF'],[0x4B93F5,'#FFFFFF'],[0x8E8CE8,'#FFFFFF']];
+  const PHR='WORD BY WORD',GL=[[0x1F3A93,'#F4F1E8'],[0x139A97,'#F4F1E8'],[0xE2A93B,'#131C4A']];
   const tileGeo=new THREE.BoxGeometry(.58,.58,.15);
   const helix=new THREE.Group();world.add(helix);
   const tiles=[];let k=0,gap=0;
   for(const ch of PHR){if(ch===' '){gap+=.55;continue}
-    const [c,ink]=GL[k%4];
+    const [c,ink]=GL[k%3];
     const face=new THREE.MeshStandardMaterial({map:canvasTex(256,256,(x,w,h)=>{x.fillStyle='#'+c.toString(16).padStart(6,'0');x.fillRect(0,0,w,h);
       x.strokeStyle='rgba(255,255,255,.28)';x.lineWidth=6;x.strokeRect(14,14,w-28,h-28);x.fillStyle=ink;x.font='800 168px "Bricolage Grotesque", Onest, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,w/2,h/2+10)}),roughness:.32,metalness:.08});
     const side=mat(c,{roughness:.4});
@@ -1236,6 +1124,182 @@ async function start(){
   cv.addEventListener('webglcontextlost',ev=>{ev.preventDefault();R.setAnimationLoop(null);art.classList.remove('gl')});
   fit();frame(true);art.classList.add('gl');sync();
   if(reduce)addEventListener('resize',()=>frame(true));
+}
+</script>
+<script type="module">
+/* ---------- "Takror zinasi" 3D sahnasi: suzib turuvchi tosh pog'onalar (namuna rasm uslubi) ----------
+   Ilova mantig'iga tegmaydi: Stairs.update / select / view chaqiruvlarini kuzatadi (asl funksiyalar ham ishlaydi),
+   pog'ona bosilganda mavjud #boxes .bx tugmasini bosadi. Three.js yuklanmasa, asl zina o'z joyida qoladi. */
+const stage=document.querySelector('.stage'),S=window.Stairs;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let THREE=null;
+for(const u of ['https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js','https://unpkg.com/three@0.187.0/build/three.module.js']){try{THREE=await import(u);break}catch(e){}}
+if(THREE&&stage&&S)try{build()}catch(e){console.warn('stair3d',e)}
+
+function build(){
+  const N=9,names=S.names;
+  /* ---- holat: asl chaqiruvlarni saqlab, ustidan kuzatamiz ---- */
+  const readDom=()=>[...document.querySelectorAll('#boxes .bx')].map(b=>+(b.querySelector('b')||{}).textContent||0);
+  let counts=readDom();if(counts.length!==N)counts=new Array(N).fill(0);
+  let sel=(()=>{const b=document.querySelector('#boxes .bx.on');return b?+b.dataset.i:-1})(),viewT=0,viewP=0;
+  const o={update:S.update,select:S.select,view:S.view};
+  S.update=function(c){const r=o.update.apply(this,arguments);try{counts=c.slice();refresh()}catch(e){}return r};
+  S.select=function(i){const r=o.select.apply(this,arguments);try{sel=i;refresh()}catch(e){}return r};
+  S.view=function(v){const r=o.view.apply(this,arguments);viewT=Math.max(0,Math.min(1,v));kick();return r};
+
+  /* ---- renderer ---- */
+  const cv=document.createElement('canvas');cv.id='stairX';cv.setAttribute('aria-hidden','true');stage.insertBefore(cv,stage.querySelector('.legend'));
+  const lb=document.createElement('div');lb.className='lbl3';lb.setAttribute('aria-hidden','true');lb.innerHTML=Array(N).fill('<span><small></small><b></b></span>').join('');stage.appendChild(lb);
+  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.08;
+  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,.1,200);
+  scene.add(new THREE.HemisphereLight(0xFFFFFF,0xC9D3E3,1.5));
+  const sun=new THREE.DirectionalLight(0xFFF6EA,2.3);sun.position.set(4,11,7);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:40});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;scene.add(sun);
+  const fill=new THREE.DirectionalLight(0xDCE8FF,.7);fill.position.set(-6,4,3);scene.add(fill);
+
+  /* ---- yordamchilar ---- */
+  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+  const glowTex=tex(128,128,(x)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
+  function rbox(w,h,d,r){const s=new THREE.Shape(),x=-w/2,y=-d/2;r=Math.min(r,w/2,d/2);
+    s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+d-r);s.quadraticCurveTo(x+w,y+d,x+w-r,y+d);
+    s.lineTo(x+r,y+d);s.quadraticCurveTo(x,y+d,x,y+d-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
+    const bv=Math.min(r*.7,h*.32),g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,h-2*bv),bevelEnabled:true,bevelThickness:bv,bevelSize:bv*.85,bevelSegments:4,curveSegments:5});
+    g.rotateX(-Math.PI/2);g.computeBoundingBox();const bb=g.boundingBox;g.translate(0,-(bb.min.y+bb.max.y)/2,0);g.computeVertexNormals();return g}
+  const std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.82,metalness:0,...o});
+  const stone=std(0xD3D9E3),stoneDark=std(0xC4CBD7),emptyTop=std(0xE6EBF2,{roughness:.7});
+  const LO=new THREE.Color('#22C3BC'),HI=new THREE.Color('#F2B544'),BLUE=new THREE.Color('#3D7BF2');
+
+  /* ---- zina: 3 qismli zigzag, har pog'ona suzib turadi ---- */
+  const P=[[-3.7,2.3],[-2.1,1.75],[-.55,1.2],[1.0,.65],[2.55,.1],[1.05,-.85],[-.5,-1.45],[1.05,-2.15],[2.6,-2.75]];
+  const H=i=>.15+i*.44,root=new THREE.Group();scene.add(root);
+  const plates=[],tops=[],halos=[],pick=[];
+  const baseG=rbox(1.22,.46,1.22,.14),topG=rbox(.94,.1,.94,.1),smallG=rbox(1.0,.3,.42,.08);
+  for(let i=0;i<N;i++){
+    const g=new THREE.Group();g.position.set(P[i][0],H(i),P[i][1]);root.add(g);
+    const base=new THREE.Mesh(baseG,stone);base.castShadow=base.receiveShadow=true;g.add(base);
+    const top=new THREE.Mesh(topG,emptyTop.clone());top.position.y=.27;top.castShadow=true;top.receiveShadow=true;g.add(top);
+    const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffffff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(2.3,2.3,1);halo.position.y=.35;g.add(halo);
+    base.userData.i=top.userData.i=i;pick.push(base,top);plates.push(g);tops.push(top);halos.push(halo);
+    if(i<N-1){const a=new THREE.Vector3(P[i][0],H(i),P[i][1]),b=new THREE.Vector3(P[i+1][0],H(i+1),P[i+1][1]),yaw=Math.atan2(b.x-a.x,b.z-a.z);
+      for(const t of [.36,.64]){const m=new THREE.Mesh(smallG,stoneDark);m.position.lerpVectors(a,b,t);m.position.y+=.1;m.rotation.y=yaw;m.castShadow=m.receiveShadow=true;root.add(m)}}
+  }
+  /* yer soyasi */
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.055}));ground.rotation.x=-Math.PI/2;ground.position.y=-1.6;ground.receiveShadow=true;scene.add(ground);
+
+  /* ---- kubok (140 kun — oxirgi pog'ona) ---- */
+  const gold=new THREE.MeshStandardMaterial({color:0xF6C04E,metalness:.35,roughness:.3,emissive:0x8a5a00,emissiveIntensity:.35});
+  const trophy=new THREE.Group();
+  const cupPts=[[0,0],[.27,0],[.28,.05],[.13,.09],[.06,.16],[.06,.42],[.2,.48],[.31,.62],[.37,.82],[.38,1.0],[.34,1.0],[.31,.83],[.22,.66],[0,.6]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const cup=new THREE.Mesh(new THREE.LatheGeometry(cupPts,40),gold);cup.castShadow=true;trophy.add(cup);
+  for(const s of [-1,1]){const h=new THREE.Mesh(new THREE.TorusGeometry(.14,.035,10,24,Math.PI),gold);h.position.set(s*.36,.8,0);h.rotation.z=s>0?-Math.PI/2:Math.PI/2;trophy.add(h)}
+  const plinth=new THREE.Mesh(rbox(.5,.14,.5,.05),std(0x6B4A2B,{roughness:.6}));plinth.position.y=-.05;plinth.castShadow=true;trophy.add(plinth);
+  const tHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xFFD27A,transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));tHalo.scale.set(2.6,2.6,1);tHalo.position.y=.55;trophy.add(tHalo);
+  trophy.position.set(0,.37,0);plates[N-1].add(trophy);
+
+  /* ---- bayroq: keyingi maqsad pog'onasi ---- */
+  const flag=new THREE.Group();
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.05,10),std(0xB9C1CE,{metalness:.5,roughness:.4}));pole.position.y=.52;pole.castShadow=true;flag.add(pole);
+  const clothG=new THREE.PlaneGeometry(.55,.34,12,4);clothG.translate(.275,0,0);const clothBase=clothG.attributes.position.array.slice();
+  const cloth=new THREE.Mesh(clothG,std(0xF2B544,{side:THREE.DoubleSide,roughness:.6}));cloth.position.set(.02,.86,0);cloth.castShadow=true;flag.add(cloth);
+  flag.position.set(.28,.3,-.22);root.add(flag);
+
+  /* ---- bezaklar: harf-kublar, kitoblar, bulutlar, uchqunlar ---- */
+  const deco=[];
+  const letter=(ch,c)=>{const col='#'+new THREE.Color(c).getHexString();const face=std(0xffffff,{map:tex(256,256,(x,w,h)=>{x.fillStyle=col;x.fillRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.18)';x.fillRect(0,0,w,h*.45);
+      x.fillStyle='#fff';x.font='800 190px "Bricolage Grotesque", Onest, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,w/2,h/2+12)}),roughness:.45});
+    const side=std(c,{roughness:.5}),m=new THREE.Mesh(rbox(.62,.62,.62,.14),side);
+    const f=new THREE.Mesh(new THREE.PlaneGeometry(.5,.5),face);f.position.z=.43;m.add(f);return m};
+  const book=(c)=>{const g=new THREE.Group(),cov=std(c,{roughness:.55});const b=new THREE.Mesh(new THREE.BoxGeometry(.7,.16,.52),cov);g.add(b);
+    const pg=new THREE.Mesh(new THREE.BoxGeometry(.64,.12,.48),std(0xF7F4EC,{roughness:.9}));pg.position.set(.03,0,0);g.add(pg);return g};
+  const add=(obj,x,y,z,amp=.12,sp=1,rot=.3,r=null)=>{if(r)obj.rotation.set(...r);obj.position.set(x,y,z);obj.userData={x,y,z,amp,sp,ph:Math.random()*6.28,rot,ry:obj.rotation.y};root.add(obj);deco.push(obj);return obj};
+  add(letter('A',0x22C3BC),-5.0,1.0,2.2,.14,.9,undefined,[-.1,.4,.08]);
+  add(letter('Z',0xF2B544),-4.4,2.6,.3,.12,1.1,undefined,[.05,.2,-.1]);
+  add(letter('M',0x3D7BF2),3.4,.2,2.0,.12,1,undefined,[-.05,-.3,.06]);
+  add(letter('W',0x8E86E6),-2.4,4.3,-1.9,.14,.8,undefined,[.08,.3,0]);
+  add(book(0x2F5BD3),-3.6,3.7,-1.2,.1,.7,undefined,[.3,.6,.25]);
+  add(book(0x139A97),1.6,-.35,2.6,.08,.8,undefined,[-.15,-.4,.1]);
+  add(book(0x5A4FCF),3.9,2.9,-1.3,.1,.9,undefined,[.35,.2,-.3]);
+  const cloudMat=std(0xFFFFFF,{roughness:1});
+  const cloud=(s)=>{const g=new THREE.Group();for(const [x,y,z,r] of [[0,0,0,.42],[.42,.06,.05,.32],[-.4,.02,0,.3],[.15,.26,0,.3],[-.15,.2,.1,.26]]){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,14),cloudMat);m.position.set(x,y,z);g.add(m)}g.scale.setScalar(s);return g};
+  add(cloud(1.1),-6.0,.3,-.6,.06,.4,0);add(cloud(.9),4.8,3.6,-2.6,.06,.35,0);add(cloud(1.2),5.6,1.1,.4,.05,.3,0);add(cloud(.8),-1.6,.5,-4.4,.05,.4,0);
+  const sparkTex=tex(64,64,(x)=>{x.translate(32,32);x.fillStyle='#fff';x.beginPath();for(let k=0;k<8;k++){const r=k%2?7:30,a=k*Math.PI/4;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}x.closePath();x.fill()});
+  const sparks=[];for(const [x,y,z] of [[-4.2,3.4,.8],[-.6,4.9,-2.8],[3.7,1.9,-.2],[-1.8,.2,2.6],[2.4,5.2,-2.4]]){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:sparkTex,color:0xF2C766,transparent:true,depthWrite:false}));s.position.set(x,y,z);s.scale.setScalar(.3);s.userData.ph=Math.random()*6.28;root.add(s);sparks.push(s)}
+
+  /* ---- holatni sahnaga ko'chirish ---- */
+  let frontier=0;
+  function refresh(){
+    let hi=-1;for(let i=0;i<N;i++)if(counts[i]>0)hi=i;frontier=Math.max(0,hi);
+    const cur=sel>=0?sel:frontier;
+    for(let i=0;i<N;i++){const m=tops[i].material,has=counts[i]>0;
+      if(i===cur){m.color.copy(BLUE);m.emissive.copy(BLUE);m.emissiveIntensity=.55;halos[i].material.color.set(0x7FB0FF)}
+      else if(has){const c=LO.clone().lerp(HI,i/(N-1));m.color.copy(c);m.emissive.copy(c);m.emissiveIntensity=.22;halos[i].material.color.copy(c)}
+      else{m.color.set(0xE6EBF2);m.emissive.set(0);m.emissiveIntensity=0}
+      halos[i].userData.o=i===cur?.85:has?.38:0}
+    const fi=Math.min(N-2,hi+1);flag.visible=hi<N-1;
+    if(flag.visible){const p=plates[Math.max(0,fi)].position;flag.position.set(p.x+.3,p.y+.3,p.z-.25)}
+    kick();
+  }
+
+  /* ---- kamera: butun zinani sig'diradi, skrollda zina bo'ylab ko'tariladi ---- */
+  let W=1,Hh=1;const box=new THREE.Box3(),sph=new THREE.Sphere(),tgt=new THREE.Vector3(),topP=new THREE.Vector3(),v3=new THREE.Vector3();
+  let yawDrag=0,dragging=false,dx0=0,y0=0,moved=false;
+  const corners=[];{for(const g of plates)for(const X of [-.62,.62])for(const Y of [-.25,.34])for(const Z of [-.62,.62])corners.push(g.position.clone().add(new THREE.Vector3(X,Y,Z)));
+    const tp=plates[N-1].position;corners.push(tp.clone().add(new THREE.Vector3(0,1.55,0)));
+    const bx=new THREE.Box3().setFromPoints(corners);bx.getCenter(sph.center)}
+  function placeCam(t){
+    const p=viewP;topP.copy(plates[Math.min(N-1,Math.round(p*(N-1)))].position);
+    tgt.copy(sph.center).lerp(topP,p*.35);
+    const yaw=-.32+(reduce?0:Math.sin(t*.12)*.05)+yawDrag-p*.18,pitch=.5+p*.08,dir=v3.set(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)).clone();
+    let lo=2,hi=90;for(let it=0;it<26;it++){const d=(lo+hi)/2;cam.position.copy(tgt).addScaledVector(dir,d);cam.lookAt(tgt);cam.updateMatrixWorld();
+      let ok=true;for(const c of corners){v3.copy(c).project(cam);if(Math.abs(v3.x)>(cam.aspect<1?.86:.78)||v3.y>.7||v3.y<-.88||v3.z>1){ok=false;break}}if(ok)hi=d;else lo=d}
+    const d=hi*(1-.22*p);cam.position.copy(tgt).addScaledVector(dir,d);cam.lookAt(tgt)}
+
+  /* ---- yorliqlar: "Bugun / 682 so'z" — ustma-ust tushsa yashiriladi ---- */
+  const spans=[...lb.children];
+  function labels(){const items=[];
+    const cur=sel>=0?sel:frontier;
+    for(let i=0;i<N;i++){const g=plates[i];let mx=-1e9,sy=-1e9;
+      for(const [X,Z] of [[-.47,-.47],[.47,-.47],[.47,.47],[-.47,.47]]){v3.set(g.position.x+X,g.position.y+.3,g.position.z+Z).project(cam);const px=(v3.x*.5+.5)*W;const py=(1-(v3.y*.5+.5))*Hh;if(px>mx)mx=px;if(py>sy)sy=py}
+      const e=spans[i];e.children[0].textContent=names[i];e.children[1].textContent=counts[i]+" so'z";e.className=i===cur?'on':'';items.push([mx-6,sy,e,i])}
+    const placed=[];
+    for(const [x,y,e] of items){const w=e.offsetWidth||64,h=e.offsetHeight||30,r={x,y:y-h*.35,w,h};
+      const ok=v3.z<1&&r.x+r.w<W-6&&r.y>4&&r.y+r.h<Hh-4&&!placed.some(q=>r.x<q.x+q.w+6&&r.x+r.w>q.x-6&&r.y<q.y+q.h+2&&r.y+r.h>q.y-2);
+      e.style.visibility=ok?'visible':'hidden';e.style.transform=`translate(${Math.round(r.x)}px,${Math.round(r.y)}px)`;if(ok)placed.push(r)}}
+
+  /* ---- kadr ---- */
+  const clock=new (THREE.Timer||THREE.Clock)();let t=0;
+  function frame(){if(clock.update)clock.update();const dt=Math.min(.05,clock.getDelta());if(!reduce)t+=dt;
+    const k=reduce?1:1-Math.pow(.004,dt);viewP+=(viewT-viewP)*k;if(!dragging)yawDrag+=(0-yawDrag)*(reduce?1:dt*.8);
+    for(const d of deco){const u=d.userData;d.position.y=u.y+Math.sin(t*u.sp+u.ph)*u.amp;d.rotation.y=u.ry+Math.sin(t*.4*u.sp+u.ph)*u.rot*.4}
+    for(const s of sparks){const a=.5+.5*Math.sin(t*2+s.userData.ph);s.material.opacity=.35+.65*a;s.scale.setScalar(.18+.16*a)}
+    for(let i=0;i<N;i++){const h=halos[i];const tgO=(h.userData.o||0)*(i===(sel>=0?sel:frontier)?(.8+.2*Math.sin(t*2.2)):1);h.material.opacity+=(tgO-h.material.opacity)*Math.min(1,dt*6+(reduce?1:0))}
+    trophy.rotation.y=t*.5;
+    if(flag.visible){const a=clothG.attributes.position;for(let j=0;j<a.count;j++){const x=clothBase[j*3];a.array[j*3+2]=Math.sin(x*9-t*5)*.05*(x/.55)}a.needsUpdate=true;clothG.computeVertexNormals()}
+    placeCam(t);R.render(scene,cam);labels()}
+
+  /* ---- o'lcham, ko'rinish, pauza ---- */
+  const fit=()=>{const r=stage.getBoundingClientRect();W=Math.max(1,r.width);Hh=Math.max(1,r.height);R.setPixelRatio(Math.min(devicePixelRatio||1,W<700?1.5:2));R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix();kick()};
+  let running=false,vis=true;
+  const want=()=>vis&&!document.hidden&&!document.body.classList.contains('focus');
+  function kick(){if(reduce||!running){if(want())frame()}}
+  function sync(){const w=want()&&!reduce;if(w&&!running){running=true;clock.reset&&clock.reset();R.setAnimationLoop(frame)}else if(!w&&running){running=false;R.setAnimationLoop(null)}}
+  new ResizeObserver(fit).observe(stage);
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;sync()},{rootMargin:'120px'}).observe(stage);
+  document.addEventListener('visibilitychange',sync);new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+
+  /* ---- sichqoncha/barmoq: sudrab aylantirish, pog'onani bosish ---- */
+  const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+  const hit=e=>{const r=cv.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(pick,false)[0];return h?h.object.userData.i:-1};
+  cv.addEventListener('pointerdown',e=>{dragging=true;moved=false;dx0=e.clientX;y0=yawDrag;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+  cv.addEventListener('pointermove',e=>{if(dragging){const d=e.clientX-dx0;if(Math.abs(d)>4)moved=true;yawDrag=Math.max(-.9,Math.min(.9,y0+d*.005));kick();return}cv.style.cursor=hit(e)>=0?'pointer':'grab'});
+  cv.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;if(!moved){const i=hit(e);if(i>=0){const b=document.querySelector(`#boxes .bx[data-i="${i}"]`);b&&b.click()}}});
+  cv.addEventListener('pointercancel',()=>{dragging=false});
+  cv.addEventListener('webglcontextlost',ev=>{ev.preventDefault();R.setAnimationLoop(null);stage.classList.remove('s3')});
+
+  try{viewT=viewP=Math.max(0,Math.min(1,(()=>{const tr=document.getElementById('track').getBoundingClientRect();return -tr.top/Math.max(1,tr.height-innerHeight)})()))}catch(e){}
+  refresh();fit();stage.classList.add('s3');frame();sync();
 }
 </script>
 </body>
