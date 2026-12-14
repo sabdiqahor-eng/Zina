@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soʻzdon — inglizcha soʻzlarni rasm bilan oʻrganing</title>
+<meta name="description" content="Inglizcha soʻzlarni rasm, ovoz va yozish orqali oʻrganing. Har bir soʻzni katakma-katak oʻzingiz yozasiz, keyin u bilan bitta gap. Bepul, roʻyxatdan oʻtish shart emas.">
+<meta name="theme-color" content="#1d6a56">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soʻzdon — inglizcha soʻzlar daftari">
+<meta property="og:description" content="Rasmga qarang, eshiting va yozing: inglizcha soʻzlarni daftarga yozgandek oʻrganing.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/marck-script-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/daftar.css">
+<style>
+/* ---------- hero: the first page of the book ---------- */
+.hero { padding-top: clamp(8px, 3vw, 32px); padding-bottom: clamp(56px, 8vw, 96px); }
+.hero h1 { font: 400 clamp(46px, 6.6vw, 88px)/1.02 var(--hand); color: var(--ink); max-width: 22ch; text-wrap: balance; }
+.hero .lead { margin-top: 18px; }
+.sheet { position: relative; margin-top: clamp(28px, 4vw, 44px); display: grid; gap: 20px 44px; align-items: start;
+  grid-template-columns: auto 1fr; max-width: 940px; }
+.sheet .ex-pic { width: clamp(150px, 15vw, 210px); }
+.sheet .cells { --cs: calc(var(--cell) * 2.4); }
+@media (min-width: 641px) {
+  /* a flashcard: the picture with its Uzbek word under it, the writing to the right */
+  .sheet .ask { display: contents; }
+  .sheet .ex-pic { grid-column: 1; grid-row: 1; }
+  .sheet .uz { grid-column: 1; grid-row: 2; text-align: center; }
+  .sheet .field { grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 8px; }
+  .sheet .tools { grid-column: 2; grid-row: 2; }
+  .sheet .status, .sheet .after, .sheet .next-row { grid-column: 2; }
+}
+.ask { display: grid; gap: 14px; }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.after { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: center; min-height: 82px; }
+.after[hidden] { display: none; }
+.after .mark { grid-row: span 2; }
+.sen { font-size: 20px; font-weight: 600; color: var(--ink); }
+.sen-uz { font-size: 16px; color: var(--muted); }
+.next-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cta { margin-top: clamp(32px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+.cta p { font-size: 15px; color: var(--muted); font-weight: 600; }
+@media (max-width: 640px) {
+  .sheet { grid-template-columns: 92px 1fr; gap: 14px 16px; }
+  .sheet .ex-pic { width: 92px; }
+  .sheet .ask { display: contents; }
+  .sheet .uz { grid-column: 2; align-self: center; }
+  .sheet .field, .sheet .tools, .sheet .status, .sheet .after, .sheet .next-row { grid-column: 1 / -1; }
+  .sheet .cells { --cs: calc(var(--cell) * 2.3); }
+  .nav .opt { display: none; }
+}
+
+/* ---------- how it works ---------- */
+.how-grid { display: grid; gap: 40px; margin-top: 36px; align-items: start; }
+@media (min-width: 900px) { .how-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
+.steps { list-style: none; padding: 0; display: grid; gap: 28px; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; }
+.steps .n { font: 400 40px/1 var(--hand); color: var(--red); text-align: center; }
+.steps h3 { font-size: 22px; font-weight: 700; color: var(--graphite); }
+.steps p { color: var(--muted); max-width: 44ch; }
+.demo { position: relative; display: grid; gap: 18px; justify-items: start; padding: 8px 0; }
+.demo-top { display: flex; align-items: center; gap: 22px; }
+.demo .ex-pic { width: 132px; }
+.demo .uz { font-size: 34px; }
+.spk { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: var(--ink);
+  border: 2px solid var(--ink); background: var(--paper); position: relative; }
+.spk svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.spk i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; }
+.demo .cells .c > span { opacity: 1; }
+.demo-sen { display: grid; gap: 6px; }
+.demo-sen .cells { --cs: max(24px, calc(var(--cell) * 1.1)); }
+.demo-sen .cells .w { margin-right: 10px; }
+.demo .mark { position: absolute; left: 250px; top: 118px; width: 80px; height: 80px; }
+.js-how .steps li { opacity: .32; }
+.js-how .steps li.on { opacity: 1; }
+
+/* ---------- contents ---------- */
+.toc { list-style: none; padding: 0; margin-top: 32px; max-width: 900px; }
+.toc li + li { border-top: 1px dashed var(--grid-strong); }
+.toc a { display: grid; grid-template-columns: 40px auto 1fr auto; align-items: baseline; gap: 4px 16px; padding: 18px 0;
+  color: var(--graphite); text-decoration: none; }
+.toc .n { font: 400 30px/1 var(--hand); color: var(--red); }
+.toc b { font-size: 22px; font-weight: 700; }
+.toc .lead-dots { align-self: end; margin-bottom: 7px; border-bottom: 2px dotted var(--grid-strong); min-width: 24px; }
+.toc .cnt { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc .sub { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 15px; color: var(--muted); }
+.toc .thumbs { display: inline-flex; gap: 4px; }
+.toc .thumbs .pic { width: 30px; height: 30px; }
+.toc a:hover b { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+.toc a:hover .lead-dots { border-bottom-color: var(--ink); }
+
+/* ---------- diary ---------- */
+.diary { margin-top: 32px; max-width: 720px; padding: 6px 10px; border: 2px solid var(--graphite); border-radius: 4px; background: var(--paper); }
+.diary table { width: 100%; border-collapse: collapse; }
+.diary th, .diary td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--grid-strong); vertical-align: baseline; }
+.diary tr:last-child th, .diary tr:last-child td { border-bottom: 0; }
+.diary th { font-weight: 600; color: var(--muted); width: 55%; border-right: 1px solid var(--grid-strong); }
+.diary td { font: 400 30px/1 var(--hand); color: var(--ink); font-variant-numeric: tabular-nums; }
+.diary-note { margin-top: 14px; font-size: 15px; color: var(--muted); }
+.diary-empty { margin-top: 14px; font-weight: 600; color: var(--ink); }
+
+/* ---------- back cover ---------- */
+.close { padding-top: clamp(56px, 9vw, 104px); padding-bottom: clamp(40px, 6vw, 64px); }
+.close .hand { color: #fff; }
+.close p { margin-top: 14px; max-width: 52ch; color: #d5e9e0; font-size: 18px; }
+.close .btn { margin-top: 28px; background: #fff; color: var(--cover-deep); border-color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.close .btn:hover { background: #eaf4ef; }
+.cover .foot { border-top: 1px solid rgba(255,255,255,.18); }
+</style>
+</head>
+<body>
+<a class="skip" href="#mashq">Mashqqa oʻtish</a>
+
+<header class="page">
+  <div class="col top">
+    <a class="label" href="./" aria-label="Soʻzdon, bosh sahifa"><b>Soʻzdon</b><span>ingliz tili daftari</span></a>
+    <nav class="nav" aria-label="Asosiy menyu">
+      <a class="opt" href="#qanday">Qanday ishlaydi</a>
+      <a href="#mundarija">Mavzular</a>
+      <a class="opt" href="#kundalik">Kundalik</a>
+      <a href="learn.html">Darsni boshlash</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page" aria-labelledby="hero-title">
+    <div class="col">
+      <p class="note in-margin hero-date" aria-hidden="true"></p>
+      <h1 id="hero-title" class="hero-title">Rasmga qarang, eshiting va yozing.</h1>
+      <p class="lead hero-lead">Inglizcha soʻzlarni daftarga yozgandek oʻrganing: har bir harfni oʻzingiz yozasiz, keyin shu soʻz bilan bitta gap.</p>
+
+      <div class="sheet ex" id="mashq" data-pen-host role="group" aria-labelledby="mashq-sarlavha">
+        <h2 id="mashq-sarlavha" class="sr">Mashq: rasmdagi soʻzni inglizcha yozing</h2>
+        <div class="ex-pic" id="h-pic"></div>
+        <div class="ask">
+          <p class="uz"><small>Bu soʻzni inglizcha yozing:</small><span id="h-uz"></span></p>
+          <label class="field" id="h-field">
+            <span class="cells hint" id="h-cells" aria-hidden="true"></span>
+            <input id="h-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+              enterkeyhint="next" aria-describedby="h-status" aria-label="Inglizcha soʻzni yozing">
+          </label>
+          <div class="tools">
+            <button type="button" class="tool" id="h-listen" aria-label="Soʻzni eshitish">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18.3 6.3a8.3 8.3 0 0 1 0 11.4"/></svg>
+              Eshitish
+            </button>
+            <button type="button" class="tool" id="h-hint" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              Harflarni koʻrsatish
+            </button>
+          </div>
+          <p class="status" id="h-status" role="status" aria-live="polite"></p>
+          <div class="after" id="h-after" hidden>
+            <svg class="mark" id="h-mark" viewBox="0 0 104 112" role="img"></svg>
+            <p class="sen" id="h-sen" lang="en"></p>
+            <p class="sen-uz" id="h-sen-uz"></p>
+          </div>
+          <div class="next-row" id="h-next-row" hidden>
+            <button type="button" class="btn ghost" id="h-next">Keyingi soʻz</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta hero-cta">
+        <a class="btn" href="learn.html">Darsni boshlash</a>
+        <p>Bepul. Roʻyxatdan oʻtish shart emas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="qanday" aria-labelledby="how-title">
+    <div class="col">
+      <h2 class="hand" id="how-title">Bitta soʻz, toʻrt qadam</h2>
+      <p class="lead">Har bir soʻz bir xil tartibda oʻrganiladi. Mashq qisqa, lekin soʻzni qoʻlingiz bilan yozib chiqasiz.</p>
+      <div class="how-grid">
+        <ol class="steps" id="steps">
+          <li><span class="n" aria-hidden="true">1</span><div><h3>Koʻring</h3><p>Rasm soʻzning maʼnosini koʻrsatadi, ostida oʻzbekcha tarjimasi turadi.</p></div></li>
+          <li><span class="n" aria-hidden="true">2</span><div><h3>Eshiting</h3><p>Karnay tugmasini bosing va soʻz inglizcha qanday aytilishini eshiting.</p></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><h3>Yozing</h3><p>Har bir harfni katakka yozasiz. Notoʻgʻri harf yozilmaydi, katak qizil boʻladi, shuning uchun soʻz doim toʻgʻri yozilib tugaydi.</p></div></li>
+          <li><span class="n" aria-hidden="true">4</span><div><h3>Gapni yozing</h3><p>Shu soʻz qatnashgan bitta qisqa gapni ham yozasiz. Oxirida oʻqituvchi baho qoʻyadi.</p></div></li>
+        </ol>
+        <div class="demo" id="demo" aria-hidden="true">
+          <div class="demo-top">
+            <div class="ex-pic d-pic"></div>
+            <p class="uz d-uz">non</p>
+            <span class="spk d-spk"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18.3 6.3a8.3 8.3 0 0 1 0 11.4"/></svg><i></i><i></i></span>
+          </div>
+          <span class="cells d-word" lang="en"></span>
+          <div class="demo-sen d-sen">
+            <span class="cells d-sen-cells" lang="en"></span>
+            <span class="sen-uz">Biz har kuni non olamiz.</span>
+          </div>
+          <svg class="mark d-mark" viewBox="0 0 104 112"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="mundarija" aria-labelledby="toc-title">
+    <div class="col">
+      <h2 class="hand" id="toc-title">Mundarija</h2>
+      <p class="lead" id="toc-lead"></p>
+      <ol class="toc" id="toc"></ol>
+    </div>
+  </section>
+
+  <section class="page" id="kundalik" aria-labelledby="diary-title">
+    <div class="col">
+      <h2 class="hand" id="diary-title">Kundaligingiz</h2>
+      <div class="diary">
+        <table>
+          <tbody>
+            <tr><th scope="row">Oʻrganilgan soʻzlar</th><td id="d-words">0</td></tr>
+            <tr><th scope="row">Ketma-ket kunlar</th><td id="d-streak">0</td></tr>
+            <tr><th scope="row">Tugatilgan mavzular</th><td id="d-topics">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="diary-empty" id="d-empty">Hali birorta soʻz yozmadingiz. Birinchi soʻz sahifaning boshida turibdi.</p>
+      <p class="diary-note">Natijalar shu brauzerning oʻzida saqlanadi. Boshqa qurilmada kundalik boshidan boshlanadi.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="cover">
+  <div class="page close">
+    <div class="col">
+      <h2 class="hand">Daftarni oching</h2>
+      <p>Bitta mavzuni tanlang va sakkizta soʻzni yozib chiqing. Har bir yozilgan soʻz kundaligingizga tushadi.</p>
+      <a class="btn" href="learn.html">Darsni boshlash</a>
+    </div>
+  </div>
+  <div class="page">
+    <div class="col foot">
+      <span>© 2026 Soʻzdon</span>
+      <span>Ovoz brauzeringizning oʻzidan keladi.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/words.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/home.js"></script>
+<script type="module" src="assets/js/pen3d.js"></script>
+</body>
+</html>
