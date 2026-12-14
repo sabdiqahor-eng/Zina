@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soʻzdon — inglizcha soʻzlarni rasm bilan oʻrganing</title>
+<meta name="claude:search" content="An English vocabulary trainer for Uzbek speakers, styled as a squared school exercise book. Learners see a picture with its Uzbek word, hear the English word and type it letter by letter into grid cells, then type a short sentence and get a red teacher grade. Includes topics, a progress diary and a 3D ballpoint pen.">
+<meta name="description" content="Inglizcha soʻzlarni rasm, ovoz va yozish orqali oʻrganing. Har bir soʻzni katakma-katak oʻzingiz yozasiz, keyin u bilan bitta gap. Bepul, roʻyxatdan oʻtish shart emas.">
+<meta name="theme-color" content="#1d6a56">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soʻzdon — inglizcha soʻzlar daftari">
+<meta property="og:description" content="Rasmga qarang, eshiting va yozing: inglizcha soʻzlarni daftarga yozgandek oʻrganing.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231d6a56'/><rect x='10' y='10' width='44' height='44' rx='4' fill='%23fbfcfd'/><path d='M10 26h44M10 38h44M26 10v44M38 10v44' stroke='%239fbde2' stroke-width='2'/><path d='M18 10v44' stroke='%23e5868a' stroke-width='2.5'/><path d='M40 20c-6-3-14 0-12 6 2 5 12 4 12 10s-9 9-14 5' fill='none' stroke='%231f3a93' stroke-width='4.5' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400..800&family=Marck+Script&display=swap">
+
+<style>
+/* So'zdon — the squared exercise book. Fonts: Golos Text and Marck Script from Google Fonts. */
+
+:root {
+  --paper: #fbfcfd;
+  --grid: #d3e2f2;
+  --grid-strong: #9fbde2;
+  --ink: #1f3a93;          /* ballpoint: everything the learner writes */
+  --ink-pale: rgba(31, 58, 147, .26);
+  --red: #c4262c;          /* the teacher's pen */
+  --margin: #e5868a;
+  --graphite: #22252b;
+  --muted: #4d5462;
+  --cover: #1d6a56;        /* the green cardboard cover */
+  --cover-deep: #155443;
+  --cover-label: #f4f7f2;
+
+  --cell: 22px;            /* one square of the paper */
+  --margin-x: clamp(20px, 7vw, 104px);
+  --print: "Golos Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hand: "Marck Script", "Segoe Script", cursive;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 400 18px/1.55 var(--print);
+  color: var(--graphite);
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: -1px -1px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* the red margin line runs the full height of the book */
+body { position: relative; }
+body::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: var(--margin-x); width: 2px;
+  background: var(--margin); pointer-events: none; z-index: 0;
+}
+::selection { background: #c9d6ff; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+img, svg { max-width: 100%; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+button { font: inherit; }
+
+.skip { position: absolute; left: 8px; top: -60px; z-index: 50; padding: 10px 14px; background: var(--ink); color: #fff; border-radius: 6px; }
+.skip:focus { top: 8px; }
+.sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* page column: everything is written to the right of the margin */
+.page { position: relative; z-index: 1; padding-left: calc(var(--margin-x) + clamp(16px, 3vw, 40px)); padding-right: clamp(16px, 4vw, 56px); }
+.col { max-width: 1040px; }
+
+/* ---------- header: the cover label ---------- */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  padding-top: calc(18px + env(safe-area-inset-top)); padding-bottom: 18px; }
+.label { display: inline-grid; gap: 0; text-decoration: none; color: var(--graphite);
+  padding: 6px 16px 8px; background: var(--cover-label); border: 2px solid var(--cover); border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(21, 84, 67, .12); }
+.label b { font: 400 30px/1.1 var(--hand); color: var(--ink); }
+.label span { font-size: 12px; font-weight: 600; color: var(--muted); border-top: 1px solid var(--grid-strong); padding-top: 2px; }
+.nav { display: flex; gap: clamp(10px, 2.4vw, 28px); align-items: center; flex-wrap: wrap; }
+.nav a { color: var(--graphite); font-weight: 600; font-size: 16px; text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; }
+.nav a:hover { border-bottom-color: var(--ink); color: var(--ink); }
+.nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 12px 24px;
+  border-radius: 10px; border: 2px solid var(--ink); background: var(--ink); color: #fff; text-decoration: none;
+  font-weight: 700; font-size: 17px; cursor: pointer; box-shadow: 0 3px 8px rgba(20, 24, 40, .18);
+  transition: transform .16s cubic-bezier(.2,.8,.2,1), box-shadow .16s ease, background-color .16s ease; }
+.btn:hover { background: #18307d; box-shadow: 0 6px 14px rgba(20, 24, 40, .22); }
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 3px rgba(20, 24, 40, .18); }
+.btn.ghost { background: var(--paper); color: var(--ink); box-shadow: none; }
+.btn.ghost:hover { background: #eef3fb; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+.tool { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border-radius: 999px;
+  border: 1.5px solid var(--grid-strong); background: var(--paper); color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; }
+.tool:hover { border-color: var(--ink); }
+.tool svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tool[aria-pressed="true"] { background: #e8eefb; border-color: var(--ink); }
+.tool.is-playing svg { animation: pulse .5s ease-in-out infinite alternate; }
+@keyframes pulse { to { transform: scale(1.18); } }
+
+/* ---------- the exercise ---------- */
+.ex { position: relative; }
+.ex-pic { width: clamp(120px, 17vw, 176px); height: auto; aspect-ratio: 1; display: block; }
+.ex-pic .pic { width: 100%; height: 100%; display: block; }
+.uz { font: 400 clamp(30px, 4vw, 42px)/1.1 var(--hand); color: var(--graphite); }
+.uz small { display: block; font: 600 13px/1.4 var(--print); color: var(--muted); }
+
+.field { position: relative; display: inline-block; justify-self: start; max-width: 100%; border-radius: 8px; cursor: text; padding: 6px 0; }
+.field input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; margin: 0; padding: 0;
+  font-size: 16px; background: transparent; color: transparent; caret-color: transparent; cursor: text; }
+.field:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 6px; }
+.cells { display: flex; flex-wrap: wrap; gap: 10px 0; }
+.cells .w { display: inline-flex; margin-right: calc(var(--cs) * .6); }
+.cells .w:last-child { margin-right: 0; }
+.cells { --cs: calc(var(--cell) * 2); }
+.cells.small { --cs: calc(var(--cell) * 1.5); }
+.c { width: var(--cs); height: var(--cs); display: grid; place-items: center; position: relative;
+  border: 1.5px solid var(--grid-strong); margin-left: -1.5px; background: rgba(255,255,255,.6);
+  font: 500 calc(var(--cs) * .62)/1 var(--print); color: var(--ink); }
+.w .c:first-child { margin-left: 0; }
+.c > span { opacity: 0; }
+.cells.hint .c > span { opacity: 1; color: var(--ink-pale); }
+.c.ok > span { opacity: 1 !important; color: var(--ink) !important; }
+.c.fixed { border-color: transparent; background: transparent; width: calc(var(--cs) * .5); }
+.c.fixed > span { opacity: 1; color: var(--ink); }
+.c.cur::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 12%; height: 3px; border-radius: 2px; background: var(--ink); }
+.c.bad { border-color: var(--red); background: #fdecec; }
+.c.bad::before { content: ""; position: absolute; inset: 22% 22%; border-radius: 2px;
+  background: linear-gradient(45deg, transparent 46%, var(--red) 46% 54%, transparent 54%); }
+@media (prefers-reduced-motion: no-preference) {
+  .c.cur::after { animation: blink 1.05s steps(1) infinite; }
+  .c.ok > span { animation: write .2s cubic-bezier(.2,.8,.2,1); }
+  .c.bad { animation: nudge .28s ease; }
+}
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes nudge { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.solved .c { border-color: var(--grid-strong); }
+
+.mark { width: 74px; height: 74px; overflow: visible; fill: none; stroke: var(--red); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.mark .ring { stroke-width: 3.5; }
+.status { min-height: 1.6em; font-weight: 600; color: var(--muted); }
+.status.good { color: var(--cover); }
+.status.oops { color: var(--red); }
+
+.pen-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+/* words stay readable: printed text and controls sit above the pen */
+.ex .uz, .ex .phase, .ex .prompt-sen, .ex .tools, .ex .status, .ex .after, .ex .next-row { position: relative; z-index: 4; }
+
+/* ---------- section headings: written in ink ---------- */
+.hand { font: 400 clamp(38px, 5.6vw, 64px)/1.05 var(--hand); color: var(--ink); letter-spacing: 0; text-wrap: balance; }
+.lead { margin-top: 14px; max-width: 58ch; font-size: clamp(17px, 2vw, 19px); color: var(--muted); }
+section { padding: clamp(56px, 9vw, 112px) 0; }
+
+/* margin notes: written in the margin on wide screens */
+.note { font: 400 22px/1.2 var(--hand); color: var(--red); }
+@media (min-width: 1100px) {
+  .note.in-margin { position: absolute; left: 8px; width: calc(var(--margin-x) - 18px); text-align: right; }
+}
+
+/* ---------- footer: the back cover ---------- */
+.cover { position: relative; z-index: 1; background: var(--cover); color: #eef6f2; }
+.cover a { color: #fff; }
+.foot { padding-top: 28px; padding-bottom: calc(28px + env(safe-area-inset-bottom)); font-size: 15px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+@media (max-width: 640px) {
+  :root { --cell: 18px; --margin-x: 14px; }
+  body { font-size: 17px; }
+  .label b { font-size: 26px; }
+  .nav a { font-size: 15px; }
+}
+
+.next-row[hidden], .after[hidden] { display: none !important; }
+/* short pages: the back cover stays at the bottom of the window */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+
+/* single-file shell */
+#sahifa, #dars { flex: 1 0 auto; display: flex; flex-direction: column; }
+#sahifa[hidden], #dars[hidden] { display: none; }
+#sahifa > main, #dars > main { flex: 1 0 auto; }
+@media (max-width: 640px) { .nav .opt { display: none; } }
+
+#sahifa /* ---------- hero: the first page of the book ---------- */
+.hero { padding-top: clamp(8px, 3vw, 32px); padding-bottom: clamp(56px, 8vw, 96px); }
+#sahifa .hero h1 { font: 400 clamp(46px, 6.6vw, 88px)/1.02 var(--hand); color: var(--ink); max-width: 22ch; text-wrap: balance; }
+#sahifa .hero .lead { margin-top: 18px; }
+#sahifa .sheet { position: relative; margin-top: clamp(28px, 4vw, 44px); display: grid; gap: 20px 44px; align-items: start;
+  grid-template-columns: auto 1fr; max-width: 940px; }
+#sahifa .sheet .ex-pic { width: clamp(150px, 15vw, 210px); }
+#sahifa .sheet .cells { --cs: calc(var(--cell) * 2.4); }
+@media (min-width: 641px) {
+  #sahifa /* a flashcard: the picture with its Uzbek word under it, #sahifa the writing to the right */
+  .sheet .ask { display: contents; }
+  #sahifa .sheet .ex-pic { grid-column: 1; grid-row: 1; }
+  #sahifa .sheet .uz { grid-column: 1; grid-row: 2; text-align: center; }
+  #sahifa .sheet .field { grid-column: 2; grid-row: 1; align-self: end; margin-bottom: 8px; }
+  #sahifa .sheet .tools { grid-column: 2; grid-row: 2; }
+  #sahifa .sheet .status, #sahifa .sheet .after, #sahifa .sheet .next-row { grid-column: 2; }
+}
+#sahifa .ask { display: grid; gap: 14px; }
+#sahifa .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#sahifa .after { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; align-items: center; min-height: 82px; }
+#sahifa .after[hidden] { display: none; }
+#sahifa .after .mark { grid-row: span 2; }
+#sahifa .sen { font-size: 20px; font-weight: 600; color: var(--ink); }
+#sahifa .sen-uz { font-size: 16px; color: var(--muted); }
+#sahifa .next-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#sahifa .cta { margin-top: clamp(32px, 5vw, 48px); display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+#sahifa .cta p { font-size: 15px; color: var(--muted); font-weight: 600; }
+@media (max-width: 640px) {
+  #sahifa .sheet { grid-template-columns: 92px 1fr; gap: 14px 16px; }
+  #sahifa .sheet .ex-pic { width: 92px; }
+  #sahifa .sheet .ask { display: contents; }
+  #sahifa .sheet .uz { grid-column: 2; align-self: center; }
+  #sahifa .sheet .field, #sahifa .sheet .tools, #sahifa .sheet .status, #sahifa .sheet .after, #sahifa .sheet .next-row { grid-column: 1 / -1; }
+  #sahifa .sheet .cells { --cs: calc(var(--cell) * 2.3); }
+  #sahifa .nav .opt { display: none; }
+}
+
+#sahifa /* ---------- how it works ---------- */
+.how-grid { display: grid; gap: 40px; margin-top: 36px; align-items: start; }
+@media (min-width: 900px) { #sahifa .how-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; } }
+#sahifa .steps { list-style: none; padding: 0; display: grid; gap: 28px; }
+#sahifa .steps li { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; }
+#sahifa .steps .n { font: 400 40px/1 var(--hand); color: var(--red); text-align: center; }
+#sahifa .steps h3 { font-size: 22px; font-weight: 700; color: var(--graphite); }
+#sahifa .steps p { color: var(--muted); max-width: 44ch; }
+#sahifa .demo { position: relative; display: grid; gap: 18px; justify-items: start; padding: 8px 0; }
+#sahifa .demo-top { display: flex; align-items: center; gap: 22px; }
+#sahifa .demo .ex-pic { width: 132px; }
+#sahifa .demo .uz { font-size: 34px; }
+#sahifa .spk { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: var(--ink);
+  border: 2px solid var(--ink); background: var(--paper); position: relative; }
+#sahifa .spk svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#sahifa .spk i { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--ink); opacity: 0; }
+#sahifa .demo .cells .c > span { opacity: 1; }
+#sahifa .demo-sen { display: grid; gap: 6px; }
+#sahifa .demo-sen .cells { --cs: max(24px, calc(var(--cell) * 1.1)); }
+#sahifa .demo-sen .cells .w { margin-right: 10px; }
+#sahifa .demo .mark { position: absolute; left: 250px; top: 118px; width: 80px; height: 80px; }
+#sahifa .js-how .steps li { opacity: .32; }
+#sahifa .js-how .steps li.on { opacity: 1; }
+
+#sahifa /* ---------- contents ---------- */
+.toc { list-style: none; padding: 0; margin-top: 32px; max-width: 900px; }
+#sahifa .toc li + li { border-top: 1px dashed var(--grid-strong); }
+#sahifa .toc a { display: grid; grid-template-columns: 40px auto 1fr auto; align-items: baseline; gap: 4px 16px; padding: 18px 0;
+  color: var(--graphite); text-decoration: none; }
+#sahifa .toc .n { font: 400 30px/1 var(--hand); color: var(--red); }
+#sahifa .toc b { font-size: 22px; font-weight: 700; }
+#sahifa .toc .lead-dots { align-self: end; margin-bottom: 7px; border-bottom: 2px dotted var(--grid-strong); min-width: 24px; }
+#sahifa .toc .cnt { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#sahifa .toc .sub { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 15px; color: var(--muted); }
+#sahifa .toc .thumbs { display: inline-flex; gap: 4px; }
+#sahifa .toc .thumbs .pic { width: 30px; height: 30px; }
+#sahifa .toc a:hover b { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+#sahifa .toc a:hover .lead-dots { border-bottom-color: var(--ink); }
+
+#sahifa /* ---------- diary ---------- */
+.diary { margin-top: 32px; max-width: 720px; padding: 6px 10px; border: 2px solid var(--graphite); border-radius: 4px; background: var(--paper); }
+#sahifa .diary table { width: 100%; border-collapse: collapse; }
+#sahifa .diary th, #sahifa .diary td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--grid-strong); vertical-align: baseline; }
+#sahifa .diary tr:last-child th, #sahifa .diary tr:last-child td { border-bottom: 0; }
+#sahifa .diary th { font-weight: 600; color: var(--muted); width: 55%; border-right: 1px solid var(--grid-strong); }
+#sahifa .diary td { font: 400 30px/1 var(--hand); color: var(--ink); font-variant-numeric: tabular-nums; }
+#sahifa .diary-note { margin-top: 14px; font-size: 15px; color: var(--muted); }
+#sahifa .diary-empty { margin-top: 14px; font-weight: 600; color: var(--ink); }
+
+#sahifa /* ---------- back cover ---------- */
+.close { padding-top: clamp(56px, 9vw, 104px); padding-bottom: clamp(40px, 6vw, 64px); }
+#sahifa .close .hand { color: #fff; }
+#sahifa .close p { margin-top: 14px; max-width: 52ch; color: #d5e9e0; font-size: 18px; }
+#sahifa .close .btn { margin-top: 28px; background: #fff; color: var(--cover-deep); border-color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+#sahifa .close .btn:hover { background: #eaf4ef; }
+#sahifa .cover .foot { border-top: 1px solid rgba(255,255,255,.18); }
+
+#dars .wrap { padding-top: clamp(8px, 3vw, 28px); padding-bottom: clamp(56px, 8vw, 96px); min-height: 70vh; }
+#dars .view { padding: 0; }
+#dars .view[hidden] { display: none; }
+#dars #e-title:focus { outline: none; }
+
+#dars /* topic list */
+.toc { list-style: none; padding: 0; margin-top: 28px; max-width: 900px; }
+#dars .toc li + li { border-top: 1px dashed var(--grid-strong); }
+#dars .toc a { display: grid; grid-template-columns: 40px auto 1fr auto; align-items: baseline; gap: 4px 16px; padding: 18px 0; color: var(--graphite); text-decoration: none; }
+#dars .toc .n { font: 400 30px/1 var(--hand); color: var(--red); }
+#dars .toc b { font-size: 22px; font-weight: 700; }
+#dars .toc .lead-dots { align-self: end; margin-bottom: 7px; border-bottom: 2px dotted var(--grid-strong); min-width: 24px; }
+#dars .toc .cnt { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#dars .toc .sub { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 15px; color: var(--muted); }
+#dars .toc .thumbs { display: inline-flex; gap: 4px; }
+#dars .toc .thumbs .pic { width: 30px; height: 30px; }
+#dars .toc a:hover b { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; }
+
+#dars /* lesson */
+.lesson-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; max-width: 900px; }
+#dars .lesson-head h1 { font: 400 clamp(40px, 6vw, 64px)/1.05 var(--hand); color: var(--ink); }
+#dars .back { font-weight: 600; font-size: 16px; }
+#dars .dots { display: flex; gap: 0; margin-top: 14px; }
+#dars .dots i { width: 26px; height: 26px; border: 1.5px solid var(--grid-strong); margin-left: -1.5px; display: grid; place-items: center;
+  font: 400 18px/1 var(--hand); font-style: normal; color: var(--red); background: rgba(255,255,255,.6); }
+#dars .dots i:first-child { margin-left: 0; }
+#dars .dots i.now { border-color: var(--ink); box-shadow: inset 0 -3px 0 var(--ink); }
+#dars .counter { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
+
+#dars .sheet { position: relative; margin-top: clamp(24px, 4vw, 40px); display: grid; gap: 20px 40px; align-items: start; grid-template-columns: auto 1fr; max-width: 980px; }
+#dars .sheet .ex-pic { grid-row: span 2; }
+#dars .sheet .cells:not(.small) { --cs: calc(var(--cell) * 2.4); }
+#dars .ask { display: grid; gap: 14px; min-width: 0; }
+#dars .phase { font-weight: 700; color: var(--red); font-size: 16px; }
+#dars .prompt-sen { font-size: 19px; font-weight: 600; color: var(--graphite); }
+#dars .tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#dars .after { display: flex; align-items: center; gap: 18px; min-height: 80px; }
+#dars .after[hidden] { display: none; }
+#dars .next-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+#dars .next-row[hidden] { display: none; }
+#dars .kbd { font-size: 14px; color: var(--muted); }
+@media (max-width: 640px) {
+  #dars .sheet { grid-template-columns: 92px 1fr; gap: 14px 16px; }
+  #dars .sheet .ex-pic { width: 92px; }
+  #dars .sheet .ask { display: contents; }
+  #dars .sheet .phase { grid-column: 2; grid-row: 1; align-self: end; }
+  #dars .sheet .uz, #dars .sheet .prompt-sen { grid-column: 2; }
+  #dars .sheet .field, #dars .sheet .tools, #dars .sheet .status, #dars .sheet .after, #dars .sheet .next-row { grid-column: 1 / -1; }
+  #dars .sheet .ex-pic { grid-row: 1 / span 2; }
+  #dars .kbd { display: none; }
+}
+
+#dars /* end of topic */
+.end h1 { font: 400 clamp(44px, 6.4vw, 72px)/1.05 var(--hand); color: var(--ink); }
+#dars .end-top { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+#dars .end-top .mark { width: 110px; height: 110px; }
+#dars .end .lead { margin-top: 10px; }
+#dars .results { list-style: none; padding: 0; margin-top: 28px; max-width: 720px; border-top: 1px dashed var(--grid-strong); }
+#dars .results li { display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--grid-strong); }
+#dars .results .pic { width: 44px; height: 44px; }
+#dars .results b { color: var(--ink); font-size: 19px; }
+#dars .results span { color: var(--muted); }
+#dars .results em { font: 400 30px/1 var(--hand); font-style: normal; color: var(--red); width: 2ch; text-align: center; }
+#dars .end .next-row { margin-top: 28px; }
+
+</style>
+</head>
+<body>
+<a class="skip" href="#mashq">Mashqqa oʻtish</a>
+<header class="page">
+  <div class="col top">
+    <a class="label" href="#" aria-label="Soʻzdon, bosh sahifa"><b>Soʻzdon</b><span>ingliz tili daftari</span></a>
+    <nav class="nav" aria-label="Asosiy menyu">
+      <a class="opt" href="#qanday">Qanday ishlaydi</a>
+      <a href="#mundarija">Mavzular</a>
+      <a class="opt" href="#kundalik">Kundalik</a>
+      <a href="#mavzular">Darsni boshlash</a>
+    </nav>
+  </div>
+</header>
+<div id="sahifa">
+<main id="main-home">
+  <section class="hero page" aria-labelledby="hero-title">
+    <div class="col">
+      <p class="note in-margin hero-date" aria-hidden="true"></p>
+      <h1 id="hero-title" class="hero-title">Rasmga qarang, eshiting va yozing.</h1>
+      <p class="lead hero-lead">Inglizcha soʻzlarni daftarga yozgandek oʻrganing: har bir harfni oʻzingiz yozasiz, keyin shu soʻz bilan bitta gap.</p>
+
+      <div class="sheet ex" id="mashq" data-pen-host role="group" aria-labelledby="mashq-sarlavha">
+        <h2 id="mashq-sarlavha" class="sr">Mashq: rasmdagi soʻzni inglizcha yozing</h2>
+        <div class="ex-pic" id="h-pic"></div>
+        <div class="ask">
+          <p class="uz"><small>Bu soʻzni inglizcha yozing:</small><span id="h-uz"></span></p>
+          <label class="field" id="h-field">
+            <span class="cells hint" id="h-cells" aria-hidden="true"></span>
+            <input id="h-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+              enterkeyhint="next" aria-describedby="h-status" aria-label="Inglizcha soʻzni yozing">
+          </label>
+          <div class="tools">
+            <button type="button" class="tool" id="h-listen" aria-label="Soʻzni eshitish">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18.3 6.3a8.3 8.3 0 0 1 0 11.4"/></svg>
+              Eshitish
+            </button>
+            <button type="button" class="tool" id="h-hint" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              Harflarni koʻrsatish
+            </button>
+          </div>
+          <p class="status" id="h-status" role="status" aria-live="polite"></p>
+          <div class="after" id="h-after" hidden>
+            <svg class="mark" id="h-mark" viewBox="0 0 104 112" role="img"></svg>
+            <p class="sen" id="h-sen" lang="en"></p>
+            <p class="sen-uz" id="h-sen-uz"></p>
+          </div>
+          <div class="next-row" id="h-next-row" hidden>
+            <button type="button" class="btn ghost" id="h-next">Keyingi soʻz</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta hero-cta">
+        <a class="btn" href="#mavzular">Darsni boshlash</a>
+        <p>Bepul. Roʻyxatdan oʻtish shart emas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="qanday" aria-labelledby="how-title">
+    <div class="col">
+      <h2 class="hand" id="how-title">Bitta soʻz, toʻrt qadam</h2>
+      <p class="lead">Har bir soʻz bir xil tartibda oʻrganiladi. Mashq qisqa, lekin soʻzni qoʻlingiz bilan yozib chiqasiz.</p>
+      <div class="how-grid">
+        <ol class="steps" id="steps">
+          <li><span class="n" aria-hidden="true">1</span><div><h3>Koʻring</h3><p>Rasm soʻzning maʼnosini koʻrsatadi, ostida oʻzbekcha tarjimasi turadi.</p></div></li>
+          <li><span class="n" aria-hidden="true">2</span><div><h3>Eshiting</h3><p>Karnay tugmasini bosing va soʻz inglizcha qanday aytilishini eshiting.</p></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><h3>Yozing</h3><p>Har bir harfni katakka yozasiz. Notoʻgʻri harf yozilmaydi, katak qizil boʻladi, shuning uchun soʻz doim toʻgʻri yozilib tugaydi.</p></div></li>
+          <li><span class="n" aria-hidden="true">4</span><div><h3>Gapni yozing</h3><p>Shu soʻz qatnashgan bitta qisqa gapni ham yozasiz. Oxirida oʻqituvchi baho qoʻyadi.</p></div></li>
+        </ol>
+        <div class="demo" id="demo" aria-hidden="true">
+          <div class="demo-top">
+            <div class="ex-pic d-pic"></div>
+            <p class="uz d-uz">non</p>
+            <span class="spk d-spk"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18.3 6.3a8.3 8.3 0 0 1 0 11.4"/></svg><i></i><i></i></span>
+          </div>
+          <span class="cells d-word" lang="en"></span>
+          <div class="demo-sen d-sen">
+            <span class="cells d-sen-cells" lang="en"></span>
+            <span class="sen-uz">Biz har kuni non olamiz.</span>
+          </div>
+          <svg class="mark d-mark" viewBox="0 0 104 112"></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="mundarija" aria-labelledby="toc-title">
+    <div class="col">
+      <h2 class="hand" id="toc-title">Mundarija</h2>
+      <p class="lead" id="toc-lead"></p>
+      <ol class="toc" id="toc"></ol>
+    </div>
+  </section>
+
+  <section class="page" id="kundalik" aria-labelledby="diary-title">
+    <div class="col">
+      <h2 class="hand" id="diary-title">Kundaligingiz</h2>
+      <div class="diary">
+        <table>
+          <tbody>
+            <tr><th scope="row">Oʻrganilgan soʻzlar</th><td id="d-words">0</td></tr>
+            <tr><th scope="row">Ketma-ket kunlar</th><td id="d-streak">0</td></tr>
+            <tr><th scope="row">Tugatilgan mavzular</th><td id="d-topics">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="diary-empty" id="d-empty">Hali birorta soʻz yozmadingiz. Birinchi soʻz sahifaning boshida turibdi.</p>
+      <p class="diary-note">Natijalar shu brauzerning oʻzida saqlanadi. Boshqa qurilmada kundalik boshidan boshlanadi.</p>
+    </div>
+  </section>
+</main>
+<footer class="cover">
+  <div class="page close">
+    <div class="col">
+      <h2 class="hand">Daftarni oching</h2>
+      <p>Bitta mavzuni tanlang va sakkizta soʻzni yozib chiqing. Har bir yozilgan soʻz kundaligingizga tushadi.</p>
+      <a class="btn" href="#mavzular">Darsni boshlash</a>
+    </div>
+  </div>
+  <div class="page">
+    <div class="col foot">
+      <span>© 2026 Soʻzdon</span>
+      <span>Ovoz brauzeringizning oʻzidan keladi.</span>
+    </div>
+  </div>
+</footer>
+</div>
+<div id="dars">
+<main id="main-dars" class="page wrap">
+  <div class="col">
+
+    <section class="view" id="v-topics" aria-labelledby="t-title" hidden>
+      <h1 class="hand" id="t-title">Mavzuni tanlang</h1>
+      <p class="lead" id="t-lead"></p>
+      <ol class="toc" id="l-toc"></ol>
+    </section>
+
+    <section class="view" id="v-lesson" aria-labelledby="l-title" hidden>
+      <div class="lesson-head">
+        <h1 id="l-title"></h1>
+        <a class="back" href="#mavzular">Boshqa mavzu tanlash</a>
+      </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="counter" id="counter"></p>
+
+      <div class="sheet ex" data-pen-host role="group" aria-labelledby="phase">
+        <div class="ex-pic" id="pic"></div>
+        <div class="ask">
+          <p class="phase" id="phase"></p>
+          <p class="uz" id="uz-wrap"><small id="uz-small">Bu soʻzni inglizcha yozing:</small><span id="uz"></span></p>
+          <p class="prompt-sen" id="prompt-sen" hidden></p>
+          <label class="field" id="field">
+            <span class="cells" id="cells" aria-hidden="true"></span>
+            <input id="input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+              enterkeyhint="next" aria-describedby="status">
+          </label>
+          <div class="tools">
+            <button type="button" class="tool" id="listen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18.3 6.3a8.3 8.3 0 0 1 0 11.4"/></svg>
+              <span id="listen-text">Eshitish</span>
+            </button>
+            <button type="button" class="tool" id="hint" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              Harflarni koʻrsatish
+            </button>
+            <button type="button" class="tool" id="reveal">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l4-1 10-10-3-3L6 15z"/><path d="M14 7l3 3"/></svg>
+              Keyingi harfni yozib berish
+            </button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+          <div class="after" id="after" hidden>
+            <svg class="mark" id="mark" viewBox="0 0 104 112" role="img"></svg>
+            <p class="sen" id="after-text"></p>
+          </div>
+          <div class="next-row" id="next-row" hidden>
+            <button type="button" class="btn" id="next"></button>
+            <span class="kbd">yoki Enter tugmasini bosing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view end" id="v-end" aria-labelledby="e-title" hidden>
+      <div class="end-top">
+        <svg class="mark" id="e-mark" viewBox="0 0 104 112" role="img"></svg>
+        <div>
+          <h1 id="e-title" tabindex="-1">Mavzu tugadi</h1>
+          <p class="lead" id="e-lead"></p>
+        </div>
+      </div>
+      <ol class="results" id="results"></ol>
+      <div class="next-row">
+        <a class="btn" id="again" href="#">Shu mavzuni qaytadan yozish</a>
+        <a class="btn ghost" href="#mavzular">Boshqa mavzu</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+<footer class="cover">
+  <div class="page">
+    <div class="col foot">
+      <span>© 2026 Soʻzdon</span>
+      <span>Ovoz brauzeringizning oʻzidan keladi.</span>
+    </div>
+  </div>
+</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+
+/* One file, two views: the landing page (#sahifa) and the lessons (#dars).
+   Topic ids and #mavzular open the lessons; every other hash stays on the landing page. */
+var SZ_MODE = (function () {
+  var lesson = ["mavzular", "food", "animals", "home", "school"];
+  function mode(h) { return lesson.indexOf(h.replace("#", "")) > -1 ? "dars" : "home"; }
+  var m = mode(location.hash);
+  document.getElementById(m === "dars" ? "sahifa" : "dars").hidden = true;
+  window.addEventListener("hashchange", function () {
+    if (m === "dars" || mode(location.hash) === "dars") { location.reload(); }
+  });
+  return m;
+})();
+
+/* So'zdon — word list. Every picture is an authored SVG (viewBox 0 0 120 120),
+   drawn in one stroke weight so the set reads as one hand. */
+(function () {
+  "use strict";
+
+  var P = {
+    apple: '<path d="M60 38c-10-8-34-8-38 16-4 22 12 46 26 46 6 0 8-3 12-3s6 3 12 3c14 0 30-24 26-46-4-24-28-24-38-16z" fill="#d94a3d"/><path d="M60 38c0-10 4-18 10-22" fill="none"/><path d="M64 28c8-10 22-9 25-4-6 9-18 9-25 4z" fill="#5aa04a"/><path d="M38 56c0-6 4-10 8-11" fill="none" stroke="#f3a197" stroke-width="4"/>',
+    bread: '<circle cx="60" cy="62" r="42" fill="#d79a52"/><circle cx="60" cy="62" r="22" fill="#ecc483"/><g fill="#a8692c" stroke="none"><circle cx="52" cy="54" r="2.4"/><circle cx="60" cy="50" r="2.4"/><circle cx="68" cy="54" r="2.4"/><circle cx="50" cy="63" r="2.4"/><circle cx="60" cy="62" r="2.4"/><circle cx="70" cy="63" r="2.4"/><circle cx="55" cy="71" r="2.4"/><circle cx="65" cy="71" r="2.4"/></g><path d="M28 48c4-8 10-14 18-17M94 76c-4 8-10 13-18 16" fill="none" stroke="#f0c98d" stroke-width="4"/>',
+    milk: '<path d="M46 18h28v14l9 14v54a6 6 0 0 1-6 6H43a6 6 0 0 1-6-6V46l9-14z" fill="#fff"/><path d="M46 18h28v9H46z" fill="#4c7fd1"/><path d="M37 62h46v24H37z" fill="#cfe0f7"/><path d="M50 74h20" fill="none"/>',
+    egg: '<ellipse cx="60" cy="64" rx="31" ry="40" fill="#fbf1df"/><path d="M44 50c2-8 7-14 13-17" fill="none" stroke="#fff" stroke-width="5"/>',
+    grapes: '<path d="M60 14v14" fill="none"/><path d="M62 22c8-8 22-8 26-2-8 8-18 8-26 2z" fill="#5aa04a"/><g fill="#7b4fa0"><circle cx="46" cy="40" r="11"/><circle cx="68" cy="40" r="11"/><circle cx="57" cy="57" r="11"/><circle cx="35" cy="56" r="10"/><circle cx="79" cy="56" r="10"/><circle cx="46" cy="73" r="10"/><circle cx="68" cy="73" r="10"/><circle cx="57" cy="89" r="10"/></g>',
+    melon: '<ellipse cx="60" cy="64" rx="48" ry="31" fill="#e7c64c"/><path d="M24 54c22-6 50-6 72 0M18 66c26-4 58-4 84 0M24 76c22 5 50 5 72 0" fill="none" stroke="#b59420" stroke-width="2.5"/><path d="M106 62c4-6 6-10 4-14" fill="none"/>',
+    tea: '<path d="M22 54h76c0 26-17 40-38 40S22 80 22 54z" fill="#fff"/><path d="M30 64c10 6 20-6 30 0s20 6 30 0" fill="none" stroke="#2f6fc0" stroke-width="3"/><path d="M42 94h36" fill="none"/><path d="M48 42c-4-6 4-10 0-16M60 40c-4-6 4-10 0-16M72 42c-4-6 4-10 0-16" fill="none" stroke="#8a93a8" stroke-width="2.5"/>',
+    water: '<path d="M34 22h52l-7 80H41z" fill="#eef5fd"/><path d="M37.6 50h44.8L79 102H41z" fill="#8ec3ee"/><path d="M46 62v26" fill="none" stroke="#fff" stroke-width="4"/>',
+
+    cat: '<path d="M28 98V52l9-30 18 17h10l18-17 9 30v46z" fill="#f0a64a"/><path d="M37 32l7 13M83 32l-7 13" fill="none" stroke="#e2873a"/><g fill="#27304a" stroke="none"><ellipse cx="47" cy="62" rx="4" ry="6"/><ellipse cx="73" cy="62" rx="4" ry="6"/></g><path d="M56 74h8l-4 5z" fill="#e5737c"/><path d="M60 79v5M60 84c-3 4-8 4-10 1M60 84c3 4 8 4 10 1M44 76l-16-3M44 81l-16 3M76 76l16-3M76 81l16 3" fill="none" stroke-width="2.5"/>',
+    dog: '<ellipse cx="60" cy="64" rx="28" ry="32" fill="#c98d5a"/><path d="M34 40c-14 2-18 26-10 38 6-2 10-12 12-22zM86 40c14 2 18 26 10 38-6-2-10-12-12-22z" fill="#8a5a33"/><ellipse cx="60" cy="80" rx="14" ry="11" fill="#e6bf94"/><g fill="#27304a" stroke="none"><circle cx="49" cy="58" r="4"/><circle cx="71" cy="58" r="4"/><ellipse cx="60" cy="74" rx="6" ry="4.5"/></g><path d="M60 78v6M54 86c3 3 9 3 12 0" fill="none" stroke-width="2.5"/>',
+    horse: '<path d="M40 104V64c0-24 14-40 34-42l6-10 5 11c10 6 16 18 18 31 1 6-1 10-6 11l-12-2-13 13v30z" fill="#9b6a43"/><path d="M74 22c-14 4-26 18-28 40l8-6c0-14 6-26 20-34z" fill="#5a3a22"/><circle cx="80" cy="42" r="3.2" fill="#27304a" stroke="none"/><path d="M95 62h-2" fill="none" stroke-width="4"/>',
+    cow: '<path d="M34 34c-8-4-14-12-14-18 8 0 14 6 18 12M86 34c8-4 14-12 14-18-8 0-14 6-18 12" fill="#e9d9b8"/><rect x="34" y="28" width="52" height="66" rx="24" fill="#fff"/><path d="M36 44c8 0 14 6 12 14-6 2-12-2-13-8zM84 50c-6-2-12 4-10 10 6 1 10-3 10-10z" fill="#3a3f4e"/><ellipse cx="60" cy="84" rx="20" ry="13" fill="#f0b1b6"/><g fill="#27304a" stroke="none"><circle cx="48" cy="60" r="3.6"/><circle cx="72" cy="60" r="3.6"/><circle cx="53" cy="84" r="2.6"/><circle cx="67" cy="84" r="2.6"/></g>',
+    bird: '<ellipse cx="56" cy="64" rx="32" ry="24" fill="#4c8fd6"/><circle cx="80" cy="48" r="16" fill="#4c8fd6"/><path d="M95 46l14 5-14 5z" fill="#f2a33a"/><path d="M40 62c10-2 22 2 26 12-12 4-22 0-26-12z" fill="#2f6fc0"/><path d="M24 58l-12-8 2 16z" fill="#2f6fc0"/><circle cx="84" cy="45" r="3" fill="#27304a" stroke="none"/><path d="M50 88v12M62 88v12M46 100h8M58 100h8" fill="none" stroke="#f2a33a"/>',
+    fish: '<path d="M18 60c16-24 52-28 72 0-20 28-56 24-72 0z" fill="#f08a3c"/><path d="M90 60l20-18v36z" fill="#f08a3c"/><path d="M50 40c6 6 8 14 6 20M52 80c4-4 6-10 4-16" fill="none" stroke="#c9631f" stroke-width="2.5"/><circle cx="34" cy="56" r="3.6" fill="#27304a" stroke="none"/>',
+    sheep: '<g fill="#fff"><circle cx="40" cy="56" r="14"/><circle cx="58" cy="48" r="15"/><circle cx="76" cy="56" r="14"/><circle cx="48" cy="72" r="14"/><circle cx="70" cy="72" r="14"/></g><rect x="44" y="84" width="7" height="18" fill="#3a3f4e"/><rect x="66" y="84" width="7" height="18" fill="#3a3f4e"/><ellipse cx="92" cy="52" rx="11" ry="14" fill="#3a3f4e"/><circle cx="95" cy="48" r="2.6" fill="#fff" stroke="none"/>',
+    chicken: '<path d="M30 66c0-20 14-34 32-34 6-12 22-12 24 0 10 6 14 18 12 30-2 22-18 34-36 34S30 86 30 66z" fill="#fff"/><path d="M66 28c0-8 6-14 10-10 4-4 10 0 8 8z" fill="#d94a3d"/><path d="M96 54l12 5-12 5z" fill="#f2a33a"/><path d="M94 66c2 6-2 10-6 8" fill="#d94a3d"/><circle cx="86" cy="50" r="3" fill="#27304a" stroke="none"/><path d="M42 70c8-2 18 2 22 10-10 4-18 0-22-10z" fill="#ece6da"/><path d="M54 100v10M70 100v10" fill="none" stroke="#f2a33a"/>',
+
+    house: '<rect x="28" y="54" width="64" height="48" fill="#ecd7aa"/><path d="M18 58l42-36 42 36z" fill="#c4473a"/><rect x="52" y="72" width="16" height="30" fill="#8a5a33"/><rect x="34" y="64" width="12" height="12" fill="#cfe6fb"/><rect x="74" y="64" width="12" height="12" fill="#cfe6fb"/>',
+    door: '<rect x="34" y="14" width="52" height="92" rx="3" fill="#a8693c"/><rect x="42" y="24" width="36" height="28" rx="2" fill="#b97b4c"/><rect x="42" y="60" width="36" height="36" rx="2" fill="#b97b4c"/><circle cx="76" cy="58" r="4" fill="#e3b341"/><path d="M26 106h68" fill="none"/>',
+    window: '<rect x="22" y="20" width="76" height="78" fill="#fff"/><rect x="28" y="26" width="64" height="66" fill="#cfe6fb"/><path d="M60 26v66M28 59h64" fill="none"/><path d="M36 50c6-10 14-14 18-14" fill="none" stroke="#fff" stroke-width="4"/><path d="M16 98h88" fill="none" stroke-width="4"/>',
+    chair: '<path d="M38 16h12v52H38zM38 60h48v10H38z" fill="#c78a4a"/><path d="M40 70v34M84 70v34M50 70v26M76 70v26" fill="none" stroke-width="4"/><path d="M40 28h10M40 42h10" fill="none" stroke="#9c6630"/>',
+    table: '<path d="M14 44h92l-6 10H20z" fill="#c78a4a"/><path d="M24 54v50M96 54v50M36 54v40M84 54v40" fill="none" stroke-width="4"/><rect x="48" y="30" width="18" height="14" rx="2" fill="#4c8fd6"/>',
+    bed: '<path d="M16 50v54M104 70v34" fill="none" stroke-width="5"/><rect x="16" y="70" width="88" height="20" fill="#c78a4a"/><rect x="22" y="56" width="24" height="14" rx="6" fill="#fff"/><path d="M42 58h62v14H42z" fill="#6aa5e8"/><path d="M50 58v14M64 58v14M78 58v14M92 58v14" fill="none" stroke="#4a86cf" stroke-width="2.5"/>',
+    lamp: '<path d="M40 18h40l14 40H26z" fill="#f2c94c"/><path d="M60 58v34" fill="none" stroke-width="4"/><path d="M38 100c0-8 10-10 22-10s22 2 22 10z" fill="#3a3f4e"/><path d="M50 30h20" fill="none" stroke="#fff3c4" stroke-width="4"/>',
+    key: '<circle cx="36" cy="60" r="18" fill="#e3b341"/><circle cx="36" cy="60" r="7" fill="#fff"/><path d="M54 54h54v12H54z" fill="#e3b341"/><path d="M86 66v12h8V66M100 66v8h6v-8" fill="#e3b341"/>',
+
+    book: '<path d="M60 30c-12-8-30-10-44-6v70c14-4 32-2 44 6z" fill="#fff"/><path d="M60 30c12-8 30-10 44-6v70c-14-4-32-2-44 6z" fill="#fff"/><path d="M16 24v70c14-4 32-2 44 6 12-8 30-10 44-6V24" fill="none"/><path d="M60 30v70" fill="none"/><path d="M26 42c8-2 18-1 26 2M26 54c8-2 18-1 26 2M26 66c8-2 18-1 26 2M68 44c8-3 18-4 26-2M68 56c8-3 18-4 26-2M68 68c8-3 18-4 26-2" fill="none" stroke="#9dbbe0" stroke-width="2.5"/><path d="M16 94v8c14-4 32-2 44 6 12-8 30-10 44-6v-8" fill="#2f6fc0"/>',
+    pen: '<path d="M30 96l8-22 58-58 14 14-58 58z" fill="#dfe9f5"/><path d="M84 28l14 14 6-6c4-4 4-10 0-14s-10-4-14 0z" fill="#1f3a93"/><path d="M30 96l8-22 14 14z" fill="#b8bcc4"/><path d="M30 96l3-9 6 6z" fill="#27304a"/><path d="M50 70l38-38" fill="none" stroke="#1f3a93" stroke-width="2.5"/>',
+    bag: '<path d="M40 34c0-12 8-18 20-18s20 6 20 18" fill="none" stroke-width="5"/><rect x="26" y="32" width="68" height="74" rx="14" fill="#2e8a6a"/><rect x="38" y="68" width="44" height="28" rx="6" fill="#3aa580"/><path d="M38 76h44" fill="none"/><path d="M26 54h68" fill="none" stroke="#226b52"/>',
+    clock: '<circle cx="60" cy="62" r="42" fill="#fff"/><circle cx="60" cy="62" r="42" fill="none" stroke="#d94a3d" stroke-width="6"/><path d="M60 62V36M60 62l18 10" fill="none" stroke-width="4"/><g fill="#27304a" stroke="none"><circle cx="60" cy="28" r="2.5"/><circle cx="94" cy="62" r="2.5"/><circle cx="60" cy="96" r="2.5"/><circle cx="26" cy="62" r="2.5"/><circle cx="60" cy="62" r="4"/></g>',
+    ball: '<circle cx="60" cy="60" r="42" fill="#fff"/><path d="M60 44l15 11-6 18H51l-6-18z" fill="#27304a"/><path d="M60 44V22M75 55l20-8M69 73l12 18M51 73L39 91M45 55l-20-8" fill="none"/><path d="M47 20l13 2 13-2M96 40l-1 7 4 12M93 86l-12 5-2 12M27 86l12 5 2 12M24 40l1 7-4 12" fill="none" stroke-width="2.5"/>',
+    pencil: '<path d="M26 100l6-22 62-62 16 16-62 62z" fill="#f2c94c"/><path d="M88 22l16 16 6-6c3-3 3-8 0-11l-5-5c-3-3-8-3-11 0z" fill="#e5737c"/><path d="M82 28l16 16" fill="none" stroke-width="5" stroke="#b8bcc4"/><path d="M26 100l6-22 16 16z" fill="#ecd7aa"/><path d="M26 100l2.6-9.5 7 7z" fill="#27304a"/>',
+    ruler: '<rect x="10" y="44" width="100" height="32" rx="3" fill="#f2d06b"/><path d="M20 44v12M30 44v8M40 44v12M50 44v8M60 44v16M70 44v8M80 44v12M90 44v8M100 44v12" fill="none" stroke-width="2.5"/>',
+    desk: '<path d="M18 40l84-8v14l-84 8z" fill="#2e8a6a"/><path d="M24 54v48M96 46v56" fill="none" stroke-width="5"/><path d="M24 74h72" fill="none" stroke-width="4"/><rect x="40" y="26" width="26" height="8" rx="2" transform="rotate(-5 53 30)" fill="#4c8fd6"/>'
+  };
+
+  function svg(id, label) {
+    return '<svg class="pic" viewBox="0 0 120 120" role="img" aria-label="' + label + '" ' +
+      'stroke="#27304a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">' + P[id] + "</svg>";
+  }
+
+  var TOPICS = [
+    { id: "food", uz: "Ovqat", note: "Dasturxon ustidagi narsalar", words: [
+      ["apple", "olma", "I eat an apple.", "Men olma yeyman."],
+      ["bread", "non", "We buy bread every day.", "Biz har kuni non olamiz."],
+      ["milk", "sut", "The milk is cold.", "Sut sovuq."],
+      ["egg", "tuxum", "I have one egg.", "Menda bitta tuxum bor."],
+      ["grapes", "uzum", "The grapes are sweet.", "Uzum shirin."],
+      ["melon", "qovun", "This melon is big.", "Bu qovun katta."],
+      ["tea", "choy", "My mother drinks tea.", "Onam choy ichadi."],
+      ["water", "suv", "Can I have some water?", "Menga suv bera olasizmi?"]
+    ] },
+    { id: "animals", uz: "Hayvonlar", note: "Hovlida va dalada", words: [
+      ["cat", "mushuk", "The cat is on the chair.", "Mushuk stul ustida."],
+      ["dog", "it", "My dog likes to run.", "Itim yugurishni yaxshi koʻradi."],
+      ["horse", "ot", "The horse is fast.", "Ot tez yuguradi."],
+      ["cow", "sigir", "The cow gives milk.", "Sigir sut beradi."],
+      ["bird", "qush", "A bird is in the tree.", "Daraxtda qush bor."],
+      ["fish", "baliq", "The fish can swim.", "Baliq suza oladi."],
+      ["sheep", "qoʻy", "The sheep is white.", "Qoʻy oq."],
+      ["chicken", "tovuq", "The chicken is in the yard.", "Tovuq hovlida."]
+    ] },
+    { id: "home", uz: "Uy", note: "Xonadagi narsalar", words: [
+      ["house", "uy", "This is my house.", "Bu mening uyim."],
+      ["door", "eshik", "Please close the door.", "Iltimos, eshikni yoping."],
+      ["window", "deraza", "Open the window, please.", "Derazani oching, iltimos."],
+      ["chair", "stul", "Sit on the chair.", "Stulga oʻtiring."],
+      ["table", "stol", "The book is on the table.", "Kitob stol ustida."],
+      ["bed", "karavot", "I go to bed at ten.", "Men soat oʻnda yotaman."],
+      ["lamp", "chiroq", "Turn on the lamp.", "Chiroqni yoqing."],
+      ["key", "kalit", "I lost my key.", "Men kalitimni yoʻqotdim."]
+    ] },
+    { id: "school", uz: "Maktab", note: "Sumkadagi va sinfdagi narsalar", words: [
+      ["book", "kitob", "I read a book.", "Men kitob oʻqiyman."],
+      ["pen", "ruchka", "I write with a pen.", "Men ruchka bilan yozaman."],
+      ["bag", "sumka", "My bag is green.", "Sumkam yashil."],
+      ["clock", "soat", "The clock is on the wall.", "Soat devorda."],
+      ["ball", "toʻp", "Kick the ball!", "Toʻpni tep!"],
+      ["pencil", "qalam", "I need a pencil.", "Menga qalam kerak."],
+      ["ruler", "chizgʻich", "My ruler is long.", "Chizgʻichim uzun."],
+      ["desk", "parta", "I sit at my desk.", "Men partamda oʻtiraman."]
+    ] }
+  ];
+
+  var ALL = [];
+  TOPICS.forEach(function (t) {
+    t.words = t.words.map(function (w) {
+      var o = { en: w[0], uz: w[1], sen: w[2], senUz: w[3], topic: t.id };
+      ALL.push(o);
+      return o;
+    });
+  });
+
+  window.SZ = window.SZ || {};
+  window.SZ.TOPICS = TOPICS;
+  window.SZ.WORDS = ALL;
+  window.SZ.picture = function (w) { return svg(w.en, "Rasm: " + w.uz); };
+})();
+
+/* So'zdon — shared pieces: progress storage, speech, and the grid typer. */
+(function () {
+  "use strict";
+  var SZ = (window.SZ = window.SZ || {});
+  var KEY = "sozdon_v1";
+
+  /* ---------- progress ---------- */
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (s && typeof s === "object" && s.learned && Array.isArray(s.days)) return s;
+    } catch (e) { /* storage blocked or corrupt: start fresh */ }
+    return { learned: {}, days: [] };
+  }
+  function save(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch (e) { return false; }
+  }
+  SZ.progress = {
+    get: load,
+    markLearned: function (en) {
+      var s = load();
+      s.learned[en] = true;
+      var t = today();
+      if (s.days.indexOf(t) < 0) s.days.push(t);
+      return save(s);
+    },
+    count: function (list) {
+      var s = load();
+      return list ? list.filter(function (w) { return s.learned[w.en]; }).length : Object.keys(s.learned).length;
+    },
+    streak: function () {
+      var s = load(), set = {}, n = 0, d = new Date();
+      s.days.forEach(function (x) { set[x] = true; });
+      // A streak survives until the end of today: if today is empty, count from yesterday.
+      function key(dt) { return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0"); }
+      if (!set[key(d)]) d.setDate(d.getDate() - 1);
+      while (set[key(d)]) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+  };
+
+  /* ---------- speech ---------- */
+  var voice = null;
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return;
+    var vs = speechSynthesis.getVoices();
+    voice = vs.filter(function (v) { return /^en[-_]GB/i.test(v.lang); })[0] ||
+      vs.filter(function (v) { return /^en[-_]US/i.test(v.lang); })[0] ||
+      vs.filter(function (v) { return /^en/i.test(v.lang); })[0] || null;
+  }
+  if ("speechSynthesis" in window) {
+    pickVoice();
+    speechSynthesis.addEventListener && speechSynthesis.addEventListener("voiceschanged", pickVoice);
+  }
+  SZ.canSpeak = function () { return "speechSynthesis" in window && typeof SpeechSynthesisUtterance === "function"; };
+  /* Speaks English text. Calls onEnd when finished (or at once if speech is unavailable). */
+  SZ.speak = function (text, onEnd) {
+    if (!SZ.canSpeak()) { onEnd && onEnd(false); return false; }
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = voice ? voice.lang : "en-GB";
+      if (voice) u.voice = voice;
+      u.rate = text.indexOf(" ") > -1 ? 0.85 : 0.75;
+      u.onend = u.onerror = function () { onEnd && onEnd(true); };
+      speechSynthesis.speak(u);
+      return true;
+    } catch (e) { onEnd && onEnd(false); return false; }
+  };
+
+  /* Wires a listen button: toggles .is-playing while the voice talks,
+     and explains in the status line when the browser has no voice. */
+  SZ.listenButton = function (btn, getText, statusEl) {
+    btn.addEventListener("click", function () {
+      var ok = SZ.speak(getText(), function () { btn.classList.remove("is-playing"); });
+      if (ok) btn.classList.add("is-playing");
+      else if (statusEl) statusEl.textContent = "Bu brauzerda ovoz yoʻq. Soʻzni rasmdan va tarjimadan topib yozing.";
+    });
+  };
+
+  SZ.reducedMotion = function () {
+    return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  };
+
+  /* ---------- grid typer ----------
+     Builds one grid cell per character of `text`. Letters must be typed;
+     spaces split words, punctuation is pre-written. A wrong key writes
+     nothing: the cell flashes red, so the learner always ends with the
+     right spelling. */
+  SZ.Typer = function (opts) {
+    var mount = opts.mount, input = opts.input, text = opts.text;
+    var cells = [], todo = [], pos = 0, wrong = 0, done = false;
+
+    mount.innerHTML = "";
+    mount.setAttribute("lang", "en");
+    text.split(" ").forEach(function (word, wi, arr) {
+      var w = document.createElement("span");
+      w.className = "w";
+      Array.from(word).forEach(function (ch) {
+        var c = document.createElement("span");
+        var letter = /[a-z]/i.test(ch);
+        c.className = "c" + (letter ? "" : " fixed");
+        c.innerHTML = "<span>" + ch.replace(/</g, "&lt;") + "</span>";
+        c.dataset.ch = ch;
+        w.appendChild(c);
+        cells.push(c);
+        if (letter) todo.push(c);
+      });
+      mount.appendChild(w);
+      if (wi < arr.length - 1) mount.appendChild(document.createTextNode(" "));
+    });
+
+    function mark() {
+      todo.forEach(function (c, i) { c.classList.toggle("cur", i === pos && !done); });
+      opts.onCursor && opts.onCursor(done ? todo[todo.length - 1] : todo[pos], done ? "done" : "move");
+    }
+    function feed(ch) {
+      if (done || ch === " " || ch === "\n") return;
+      var c = todo[pos], want = c.dataset.ch;
+      if (ch.toLowerCase() === want.toLowerCase()) {
+        c.classList.add("ok");
+        c.classList.remove("bad");
+        pos++;
+        if (pos >= todo.length) done = true;
+        mark();
+        opts.onProgress && opts.onProgress(pos, todo.length);
+        if (done) opts.onDone && opts.onDone(wrong);
+      } else {
+        wrong++;
+        c.classList.remove("bad");
+        void c.offsetWidth; // restart the flash on repeated mistakes
+        c.classList.add("bad");
+        opts.onCursor && opts.onCursor(c, "wrong");
+        opts.onWrong && opts.onWrong(ch, want);
+      }
+    }
+    function onInput() {
+      var v = input.value;
+      input.value = "";
+      Array.from(v).forEach(feed);
+    }
+    input.value = "";
+    input.addEventListener("input", onInput);
+    mark();
+
+    return {
+      setHint: function (on) { mount.classList.toggle("hint", !!on); },
+      wrong: function () { return wrong; },
+      left: function () { return todo.length - pos; },
+      isDone: function () { return done; },
+      /* Writes the next letter for the learner (counts as a mistake). */
+      reveal: function () { if (!done) { wrong++; feed(todo[pos].dataset.ch); } },
+      refresh: mark,
+      destroy: function () { input.removeEventListener("input", onInput); }
+    };
+  };
+
+  /* The contents page (Mundarija): one row per topic with its progress. */
+  SZ.tocHTML = function () {
+    var learned = load().learned;
+    return SZ.TOPICS.map(function (t, i) {
+      var have = t.words.filter(function (w) { return learned[w.en]; }).length;
+      var cnt = have ? have + " / " + t.words.length + " yozildi" : t.words.length + " ta soʻz";
+      var thumbs = t.words.slice(0, 4).map(SZ.picture).join("");
+      return '<li><a href="#' + t.id + '">' +
+        '<span class="n" aria-hidden="true">' + (i + 1) + "</span><b>" + t.uz + "</b>" +
+        '<span class="lead-dots" aria-hidden="true"></span><span class="cnt">' + cnt + "</span>" +
+        '<span class="sub"><span>' + t.note + '</span><span class="thumbs" aria-hidden="true">' + thumbs + "</span></span></a></li>";
+    }).join("");
+  };
+  SZ.topicsDone = function () {
+    var learned = load().learned;
+    return SZ.TOPICS.filter(function (t) { return t.words.every(function (w) { return learned[w.en]; }); }).length;
+  };
+
+  /* Grade in the Uzbek 5-point school scale from the number of mistakes. */
+  SZ.grade = function (mistakes, letters) {
+    var r = mistakes / Math.max(1, letters);
+    return r <= 0.08 ? 5 : r <= 0.25 ? 4 : 3;
+  };
+
+  /* Draws the teacher's red grade into an <svg class="mark"> and animates the stroke. */
+  var DIGITS = {
+    5: "M58 18H30l-6 30c6-5 14-7 22-6 14 2 22 12 20 26-2 16-16 26-32 24-8-1-14-5-18-10",
+    4: "M50 16L18 70h48M50 16v84",
+    3: "M22 26c8-10 22-12 32-6 10 7 8 22-4 28h-8c14 0 24 8 24 22 0 16-16 26-32 24-8-1-14-5-18-10"
+  };
+  SZ.drawMark = function (svgEl, n) {
+    svgEl.innerHTML = '<path d="' + DIGITS[n] + '"/><path class="ring" d="M44 6C16 6 4 30 6 58c2 30 24 50 50 48 30-2 46-26 42-56C94 22 72 4 44 6"/>';
+    svgEl.setAttribute("aria-label", "Baho: " + n);
+    var paths = svgEl.querySelectorAll("path"), still = SZ.reducedMotion();
+    paths.forEach(function (p, i) {
+      var len = p.getTotalLength ? p.getTotalLength() : 300;
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = still ? 0 : len;
+      if (!still) {
+        p.style.transition = "none";
+        void p.getBoundingClientRect();
+        p.style.transition = "stroke-dashoffset " + (i ? 0.5 : 0.45) + "s cubic-bezier(.3,.7,.2,1) " + (i ? 0.38 : 0) + "s";
+        p.style.strokeDashoffset = 0;
+      }
+    });
+  };
+})();
+
+if (SZ_MODE === "home") {
+/* So'zdon — landing page: the live exercise, the step demo, contents and diary. */
+(function () {
+  "use strict";
+  var SZ = window.SZ, gsap = window.gsap;
+  var still = SZ.reducedMotion();
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTHS = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"];
+
+  /* ---------- the date in the margin, as a teacher writes it ---------- */
+  var now = new Date();
+  document.querySelector(".hero-date").textContent = now.getDate() + "-" + MONTHS[now.getMonth()];
+
+  /* ---------- hero exercise ---------- */
+  var DEMO = ["apple", "cat", "house"].map(function (en) {
+    return SZ.WORDS.filter(function (w) { return w.en === en; })[0];
+  });
+  var pic = $("h-pic"), uz = $("h-uz"), cells = $("h-cells"), input = $("h-input"), field = $("h-field"),
+    status = $("h-status"), after = $("h-after"), mark = $("h-mark"), sen = $("h-sen"), senUz = $("h-sen-uz"),
+    nextRow = $("h-next-row"), nextBtn = $("h-next"), hintBtn = $("h-hint");
+  var idx = 0, typer = null, hint = true, cursorEl = null, cursorState = "move";
+
+  function pen(el, state) {
+    cursorEl = el; cursorState = state === "wrong" ? cursorState : state;
+    if (window.SZPen) window.SZPen.to(el, state);
+  }
+  document.addEventListener("sz:pen-ready", function () { if (cursorEl) window.SZPen.to(cursorEl, cursorState); });
+
+  function show(i) {
+    var w = DEMO[i];
+    idx = i;
+    pic.innerHTML = SZ.picture(w);
+    uz.textContent = w.uz;
+    after.hidden = true;
+    nextRow.hidden = true;
+    status.className = "status";
+    status.textContent = "";
+    field.classList.remove("solved");
+    if (typer) typer.destroy();
+    typer = SZ.Typer({
+      mount: cells, input: input, text: w.en,
+      onCursor: pen,
+      onProgress: function () { status.className = "status"; status.textContent = ""; },
+      onWrong: function (ch) {
+        status.className = "status oops";
+        status.textContent = "«" + ch + "» emas. Rasmga qarang yoki soʻzni eshiting.";
+      },
+      onDone: function (wrong) { solved(w, wrong); }
+    });
+    typer.setHint(hint);
+  }
+
+  function solved(w, wrong) {
+    SZ.progress.markLearned(w.en);
+    var g = SZ.grade(wrong, w.en.length);
+    field.classList.add("solved");
+    status.className = "status good";
+    status.textContent = wrong ? "Toʻgʻri yozildi. Xatolar soni: " + wrong + "." : "Barakalla, bitta ham xato yoʻq.";
+    sen.textContent = w.sen;
+    senUz.textContent = w.senUz;
+    after.hidden = false;
+    SZ.drawMark(mark, g);
+    nextBtn.textContent = idx < DEMO.length - 1 ? "Keyingi soʻz" : "Boshidan boshlash";
+    nextRow.hidden = false;
+    SZ.speak(w.en);
+    renderBook();
+  }
+
+  nextBtn.addEventListener("click", function () {
+    show((idx + 1) % DEMO.length);
+    input.focus({ preventScroll: true });
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && typer && typer.isDone()) { e.preventDefault(); nextBtn.click(); }
+  });
+  hintBtn.addEventListener("click", function () {
+    hint = !hint;
+    hintBtn.setAttribute("aria-pressed", String(hint));
+    typer.setHint(hint);
+  });
+  SZ.listenButton($("h-listen"), function () { return DEMO[idx].en; }, status);
+  window.addEventListener("resize", function () { if (typer) typer.refresh(); });
+  show(0);
+
+  /* ---------- contents and diary ---------- */
+  function renderBook() {
+    $("toc-lead").textContent = SZ.TOPICS.length + " ta mavzu, " + SZ.WORDS.length + " ta soʻz. Mavzuni tanlang va darsni boshlang.";
+    $("toc").innerHTML = SZ.tocHTML();
+    var words = SZ.progress.count();
+    $("d-words").textContent = words + " / " + SZ.WORDS.length;
+    $("d-streak").textContent = SZ.progress.streak();
+    $("d-topics").textContent = SZ.topicsDone() + " / " + SZ.TOPICS.length;
+    $("d-empty").hidden = words > 0;
+  }
+  renderBook();
+
+  /* ---------- the step demo ---------- */
+  var bread = SZ.WORDS.filter(function (w) { return w.en === "bread"; })[0];
+  var demo = $("demo");
+  demo.querySelector(".d-pic").innerHTML = SZ.picture(bread);
+  function fill(el, text) {
+    el.innerHTML = text.split(" ").map(function (word) {
+      return '<span class="w">' + Array.from(word).map(function (ch) {
+        return '<span class="c' + (/[a-z]/i.test(ch) ? "" : " fixed") + '"><span>' + ch + "</span></span>";
+      }).join("") + "</span>";
+    }).join(" ");
+  }
+  fill(demo.querySelector(".d-word"), bread.en);
+  fill(demo.querySelector(".d-sen-cells"), bread.sen);
+  var demoMark = demo.querySelector(".d-mark");
+  SZ.drawMark(demoMark, 5);
+  demoMark.removeAttribute("aria-label");
+
+  if (!gsap || still) return;
+  gsap.registerPlugin(window.ScrollTrigger);
+
+  /* ---------- hero entrance: one authored moment ----------
+     Lead: the headline is written left to right. Support: lead text,
+     exercise and actions follow with shrinking gaps. The pen lands on
+     its own when the 3D module is ready. Nothing waits to be clickable. */
+  var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  tl.fromTo(".hero-title", { clipPath: "inset(-30% 100% -30% 0%)" }, { clipPath: "inset(-30% 0% -30% 0%)", duration: 0.8, ease: "power2.inOut", clearProps: "clipPath" }, 0)
+    .from(".hero-lead", { opacity: 0, y: 10, duration: 0.5 }, 0.14)
+    .from(".sheet", { opacity: 0, y: 16, duration: 0.6 }, 0.24)
+    .from(".hero-cta", { opacity: 0, y: 6, duration: 0.45 }, 0.32)
+    .from(".hero-date", { opacity: 0, duration: 0.4 }, 0);
+
+  /* ---------- how it works: pinned and scrubbed on wide screens ---------- */
+  var mm = gsap.matchMedia();
+  mm.add("(min-width: 900px) and (min-height: 640px)", function () {
+    var steps = gsap.utils.toArray("#steps li");
+    var letters = demo.querySelectorAll(".d-word .c > span");
+    var senLetters = demo.querySelectorAll(".d-sen-cells .c > span");
+    var rings = demo.querySelectorAll(".spk i");
+    var markPaths = demoMark.querySelectorAll("path");
+    markPaths.forEach(function (p) { p.style.transition = "none"; });
+
+    // Step 1 is already on the page when the section pins: the picture is what it shows.
+    gsap.set(steps, { opacity: 0.3 });
+    gsap.set(steps[0], { opacity: 1 });
+    gsap.set(".d-spk", { opacity: 0, scale: 0.7 });
+    gsap.set(letters, { opacity: 0 });
+    gsap.set(".d-sen", { opacity: 0 });
+    gsap.set(senLetters, { opacity: 0 });
+    markPaths.forEach(function (p) { gsap.set(p, { strokeDashoffset: p.getTotalLength() }); });
+    gsap.set(demoMark, { opacity: 0 }); // round caps would leave a dot before the stroke starts
+
+    var t = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: { trigger: "#qanday .col", start: "top 8%", end: "+=1400", pin: true, scrub: 0.6, anticipatePin: 1 }
+    });
+    t.to(".d-pic", { scale: 1.06, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0)
+      .to(steps[0], { opacity: 0.3, duration: 0.3 }, 1)
+      .to(steps[1], { opacity: 1, duration: 0.3 }, 1)
+      .to(".d-spk", { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 1)
+      .fromTo(rings, { opacity: 0.7, scale: 1 }, { opacity: 0, scale: 1.7, duration: 0.6, stagger: 0.2 }, 1.3)
+      .to(steps[1], { opacity: 0.3, duration: 0.3 }, 2)
+      .to(steps[2], { opacity: 1, duration: 0.3 }, 2)
+      .to(letters, { opacity: 1, duration: 0.12, stagger: 0.14 }, 2.1)
+      .to(steps[2], { opacity: 0.3, duration: 0.3 }, 3)
+      .to(steps[3], { opacity: 1, duration: 0.3 }, 3)
+      .to(".d-sen", { opacity: 1, duration: 0.2 }, 3)
+      .to(senLetters, { opacity: 1, duration: 0.05, stagger: 0.035 }, 3.05)
+      .set(demoMark, { opacity: 1 }, 3.85)
+      .to(markPaths[0], { strokeDashoffset: 0, duration: 0.35 }, 3.85)
+      .to(markPaths[1], { strokeDashoffset: 0, duration: 0.4 }, 4.05)
+      .to(steps[3], { opacity: 1, duration: 0.25 }, 4.3);
+  });
+})();
+
+} else {
+/* So'zdon — lesson page: pick a topic, then each word is typed, then its sentence. */
+(function () {
+  "use strict";
+  var SZ = window.SZ;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // The topic travels in the hash (learn.html#food): it survives every host, the artifact viewer included.
+  var want = location.hash.slice(1);
+  var topic = SZ.TOPICS.filter(function (t) { return t.id === want; })[0];
+
+  if (!topic) {
+    $("t-lead").textContent = SZ.TOPICS.length + " ta mavzu, har birida " + SZ.TOPICS[0].words.length + " ta soʻz. Qaysi biridan boshlaysiz?";
+    $("l-toc").innerHTML = SZ.tocHTML();
+    $("v-topics").hidden = false;
+    document.title = "Mavzuni tanlang — Soʻzdon";
+    return;
+  }
+
+  document.title = topic.uz + " — Soʻzdon";
+  var pic = $("pic"), uz = $("uz"), uzWrap = $("uz-wrap"), promptSen = $("prompt-sen"), phaseEl = $("phase"),
+    cells = $("cells"), input = $("input"), field = $("field"), status = $("status"), after = $("after"),
+    mark = $("mark"), afterText = $("after-text"), nextRow = $("next-row"), nextBtn = $("next"),
+    hintBtn = $("hint"), revealBtn = $("reveal"), dots = $("dots"), counter = $("counter"), listenText = $("listen-text");
+
+  var i = 0, phase = "word", typer = null, hint = true, mistakes = 0, results = [], cursorEl = null;
+
+  function pen(el, state) {
+    cursorEl = el;
+    if (window.SZPen) window.SZPen.to(el, state);
+  }
+  document.addEventListener("sz:pen-ready", function () { if (cursorEl) window.SZPen.to(cursorEl, "move"); });
+
+  function renderDots() {
+    dots.innerHTML = topic.words.map(function (w, k) {
+      var r = results[k];
+      return '<i class="' + (k === i ? "now" : "") + '">' + (r ? r.grade : "") + "</i>";
+    }).join("");
+    counter.textContent = (i + 1) + "-soʻz, jami " + topic.words.length + " ta";
+  }
+
+  function word() { return topic.words[i]; }
+
+  function startPhase(p) {
+    var w = word();
+    phase = p;
+    after.hidden = true;
+    nextRow.hidden = true;
+    status.className = "status";
+    status.textContent = "";
+    field.classList.remove("solved");
+    revealBtn.disabled = false;
+    if (p === "word") {
+      pic.innerHTML = SZ.picture(w);
+      phaseEl.textContent = "1-qadam: soʻzni yozing";
+      uzWrap.hidden = false;
+      uz.textContent = w.uz;
+      promptSen.hidden = true;
+      cells.classList.remove("small");
+      input.setAttribute("aria-label", "«" + w.uz + "» soʻzini inglizcha yozing");
+      listenText.textContent = "Soʻzni eshitish";
+    } else {
+      phaseEl.textContent = "2-qadam: gapni yozing";
+      uzWrap.hidden = true;
+      promptSen.hidden = false;
+      promptSen.textContent = "Bu gapni inglizcha yozing: " + w.senUz;
+      cells.classList.add("small");
+      input.setAttribute("aria-label", "Gapni inglizcha yozing: " + w.senUz);
+      listenText.textContent = "Gapni eshitish";
+    }
+    if (typer) typer.destroy();
+    typer = SZ.Typer({
+      mount: cells, input: input, text: p === "word" ? w.en : w.sen,
+      onCursor: pen,
+      onProgress: function () { status.className = "status"; status.textContent = ""; },
+      onWrong: function (ch) {
+        status.className = "status oops";
+        status.textContent = "«" + ch + "» emas. " + (phase === "word" ? "Soʻzni eshitib koʻring." : "Gapni eshitib koʻring.");
+      },
+      onDone: function (wrong) { finishPhase(wrong); }
+    });
+    typer.setHint(hint);
+    renderDots();
+  }
+
+  function finishPhase(wrong) {
+    var w = word();
+    mistakes += wrong;
+    field.classList.add("solved");
+    revealBtn.disabled = true;
+    if (phase === "word") {
+      SZ.speak(w.en);
+      status.className = "status good";
+      status.textContent = wrong ? "Soʻz toʻgʻri yozildi. Xatolar soni: " + wrong + "." : "Toʻgʻri. Endi shu soʻz bilan gap yozamiz.";
+      nextBtn.textContent = "Gapga oʻtish";
+    } else {
+      SZ.speak(w.sen);
+      var letters = (w.en + w.sen).replace(/[^a-z]/gi, "").length;
+      var g = SZ.grade(mistakes, letters);
+      results[i] = { w: w, grade: g, mistakes: mistakes };
+      SZ.progress.markLearned(w.en);
+      after.hidden = false;
+      SZ.drawMark(mark, g);
+      afterText.textContent = mistakes ? "Xatolar soni: " + mistakes + ". Soʻz kundaligingizga yozildi." : "Bitta ham xato yoʻq. Soʻz kundaligingizga yozildi.";
+      status.className = "status good";
+      status.textContent = "Gap toʻgʻri yozildi.";
+      nextBtn.textContent = i < topic.words.length - 1 ? "Keyingi soʻz" : "Natijani koʻrish";
+      renderDots();
+    }
+    nextRow.hidden = false;
+  }
+
+  function next() {
+    if (phase === "word") { startPhase("sentence"); input.focus({ preventScroll: true }); return; }
+    mistakes = 0;
+    if (i < topic.words.length - 1) {
+      i++;
+      startPhase("word");
+      input.focus({ preventScroll: true });
+    } else {
+      showEnd();
+    }
+  }
+
+  function showEnd() {
+    if (window.SZPen && cursorEl) window.SZPen.to(cursorEl, "done");
+    $("v-lesson").hidden = true;
+    $("v-end").hidden = false;
+    var total = results.reduce(function (s, r) { return s + r.grade; }, 0) / results.length;
+    var g = total >= 4.5 ? 5 : total >= 3.5 ? 4 : 3;
+    SZ.drawMark($("e-mark"), g);
+    $("e-lead").textContent = "«" + topic.uz + "» mavzusidagi " + results.length + " ta soʻzni va gapni yozib chiqdingiz.";
+    $("results").innerHTML = results.map(function (r) {
+      return "<li>" + SZ.picture(r.w) + '<div><b lang="en">' + r.w.en + "</b> <span>" + r.w.uz + "</span></div>" +
+        '<em aria-label="Baho ' + r.grade + '">' + r.grade + "</em></li>";
+    }).join("");
+    $("again").href = "#" + topic.id;
+    $("again").onclick = function (e) { e.preventDefault(); location.reload(); };
+    $("e-title").focus();
+  }
+
+  nextBtn.addEventListener("click", next);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && typer && typer.isDone()) { e.preventDefault(); next(); }
+  });
+  hintBtn.addEventListener("click", function () {
+    hint = !hint;
+    hintBtn.setAttribute("aria-pressed", String(hint));
+    typer.setHint(hint);
+  });
+  revealBtn.addEventListener("click", function () {
+    typer.reveal();
+    input.focus({ preventScroll: true });
+  });
+  SZ.listenButton($("listen"), function () { return phase === "word" ? word().en : word().sen; }, status);
+  window.addEventListener("resize", function () { if (typer) typer.refresh(); });
+
+  $("l-title").textContent = topic.uz;
+  $("v-lesson").hidden = false;
+  startPhase("word");
+})();
+
+}
+</script>
+<script type="module">
+/* So'zdon — the 3D ballpoint pen that hovers over the active grid cell.
+   Loads three.js r160 as an ES module from jsDelivr. It is decoration: the
+   exercise works the same with no WebGL, and the canvas never takes input. */
+import {
+  WebGLRenderer, Scene, OrthographicCamera, Group, Mesh, CylinderGeometry,
+  SphereGeometry, BoxGeometry, CircleGeometry, MeshStandardMaterial, MeshBasicMaterial,
+  HemisphereLight, DirectionalLight, CanvasTexture, SRGBColorSpace
+} from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
+
+const gsap = window.gsap;
+const host = [...document.querySelectorAll("[data-pen-host]")].find((h) => h.closest("[hidden]") === null);
+const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function supportsWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch (e) { return false; }
+}
+
+if (host && gsap && supportsWebGL()) start();
+
+function start() {
+  const canvas = document.createElement("canvas");
+  canvas.className = "pen-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  canvas.style.opacity = "0";
+  host.appendChild(canvas);
+
+  const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+  renderer.setClearColor(0x000000, 0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+  const scene = new Scene();
+  const camera = new OrthographicCamera(0, 1, 0, -1, -2000, 2000);
+  camera.position.z = 1000;
+
+  scene.add(new HemisphereLight(0xffffff, 0xc9dbef, 2.2));
+  const sun = new DirectionalLight(0xffffff, 2.4);
+  sun.position.set(-300, 500, 800);
+  scene.add(sun);
+
+  /* ---- the pen, built along +Y with the ball tip at the origin ---- */
+  const ink = new MeshStandardMaterial({ color: 0x1f3a93, roughness: 0.45 });
+  const clear = new MeshStandardMaterial({ color: 0xcfe0f5, roughness: 0.2, transparent: true, opacity: 0.82, depthWrite: false });
+  const metal = new MeshStandardMaterial({ color: 0xb8bcc4, roughness: 0.25, metalness: 0.85 });
+  const dark = new MeshStandardMaterial({ color: 0x27304a, roughness: 0.4 });
+
+  function part(geo, mat, y) { const m = new Mesh(geo, mat); m.position.y = y; return m; }
+  const pen = new Group();
+  pen.add(part(new SphereGeometry(1.3, 12, 8), dark, 0.6));
+  pen.add(part(new CylinderGeometry(3, 0.9, 10, 20), metal, 5.5));
+  pen.add(part(new CylinderGeometry(6, 3, 15, 6), clear, 18));
+  pen.add(part(new CylinderGeometry(1.9, 1.9, 96, 10), ink, 66));
+  pen.add(part(new CylinderGeometry(6.6, 6.6, 92, 6), clear, 71.5));
+  const cap = part(new CylinderGeometry(7.2, 7.2, 34, 24), ink, 128);
+  pen.add(cap);
+  pen.add(part(new CylinderGeometry(4, 7.2, 5, 24), ink, 147.5));
+  const clip = new Mesh(new BoxGeometry(2.4, 30, 3), ink);
+  clip.position.set(0, 126, 8);
+  pen.add(clip);
+  clear.renderOrder = 2;
+
+  // Lean the top up and to the right, over the empty paper, and a little toward the viewer.
+  const lean = new Group();
+  lean.rotation.set(0.95, 0, -0.62);
+  lean.add(pen);
+
+  // A soft contact shadow under the tip: stays flat on the paper.
+  const sc = document.createElement("canvas");
+  sc.width = sc.height = 64;
+  const g = sc.getContext("2d");
+  const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, "rgba(39,48,74,.35)");
+  grd.addColorStop(1, "rgba(39,48,74,0)");
+  g.fillStyle = grd;
+  g.fillRect(0, 0, 64, 64);
+  const shTex = new CanvasTexture(sc);
+  shTex.colorSpace = SRGBColorSpace;
+  const shadow = new Mesh(new CircleGeometry(1, 24), new MeshBasicMaterial({ map: shTex, transparent: true, depthWrite: false }));
+  shadow.position.z = -500;
+
+  const rig = new Group(); // rig.position = tip position on the page
+  rig.add(lean);
+  scene.add(shadow, rig);
+
+  let w = 1, h = 1, unit = 1;
+  function resize() {
+    const r = host.getBoundingClientRect();
+    w = Math.max(1, r.width); h = Math.max(1, r.height);
+    renderer.setSize(w, h, false);
+    camera.right = w; camera.bottom = -h;
+    camera.updateProjectionMatrix();
+    unit = Math.max(0.75, Math.min(1.25, w / 760));
+    lean.scale.setScalar(unit);
+    shadow.scale.setScalar(16 * unit);
+    if (current) place(current, false);
+    draw();
+  }
+
+  /* ---- render only while something moves and the host is on screen ---- */
+  let visible = true, busy = 0, dirty = true;
+  function draw() { dirty = true; }
+  gsap.ticker.add(() => {
+    if (visible && (busy > 0 || dirty)) renderer.render(scene, camera);
+    dirty = false;
+  });
+  function anim(target, vars) {
+    busy++;
+    return gsap.to(target, Object.assign({}, vars, {
+      onComplete() { busy--; dirty = true; },
+      onInterrupt() { busy--; dirty = true; }
+    }));
+  }
+
+  let current = null, lifted = false;
+  function tipFor(el) {
+    const a = host.getBoundingClientRect(), b = el.getBoundingClientRect();
+    return { x: b.left - a.left + b.width * 0.5, y: -(b.top - a.top + b.height * 0.78) };
+  }
+  function place(el, animate) {
+    current = el;
+    const p = tipFor(el);
+    const d = animate && !still ? 0.26 : 0;
+    gsap.killTweensOf(rig.position);
+    gsap.killTweensOf(shadow.position);
+    if (!d) {
+      rig.position.set(p.x, p.y, 0);
+      shadow.position.set(p.x + 4, p.y - 3, -500);
+      draw();
+      return;
+    }
+    anim(rig.position, { x: p.x, y: p.y, z: 0, duration: d, ease: "power3.out" });
+    anim(shadow.position, { x: p.x + 4, y: p.y - 3, duration: d, ease: "power3.out" });
+    // A small writing wiggle so the move reads as handwriting, not a slide.
+    anim(pen.rotation, { keyframes: [{ z: 0.06, duration: d * 0.45 }, { z: 0, duration: d * 0.55 }], ease: "sine.inOut" });
+  }
+
+  let shown = false;
+  const api = {
+    to(el, state) {
+      if (!el) return;
+      if (!shown) {
+        shown = true;
+        // The pen arrives by dropping onto the first cell, after the page has settled.
+        place(el, false);
+        if (still) { canvas.style.opacity = "1"; return; }
+        rig.position.y += 36 * unit;
+        anim(canvas, { opacity: 1, duration: 0.3, delay: 0.45 });
+        anim(rig.position, { y: rig.position.y - 36 * unit, duration: 0.5, delay: 0.45, ease: "back.out(1.6)" });
+        return;
+      }
+      if (state === "wrong") {
+        if (still) return;
+        anim(pen.rotation, { keyframes: [{ z: -0.09, duration: 0.06 }, { z: 0.09, duration: 0.08 }, { z: 0, duration: 0.08 }], ease: "sine.inOut" });
+        return;
+      }
+      if (state === "done") {
+        lifted = true;
+        place(el, false);
+        if (still) { canvas.style.opacity = "0"; return; }
+        anim(rig.position, { y: rig.position.y + 70 * unit, x: rig.position.x + 30 * unit, duration: 0.45, ease: "power2.inOut" });
+        anim(shadow.scale, { x: 26 * unit, y: 26 * unit, duration: 0.45 });
+        anim(canvas, { opacity: 0, duration: 0.3, delay: 0.25 });
+        return;
+      }
+      if (lifted) {
+        lifted = false;
+        gsap.killTweensOf(canvas);
+        canvas.style.opacity = "1";
+        shadow.scale.setScalar(16 * unit);
+      }
+      place(el, current !== null);
+    }
+  };
+
+  // Gentle idle bob: the pen breathes, never travels. It keeps rendering on while visible.
+  if (!still) {
+    busy++;
+    gsap.to(pen.position, { y: 4, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  }
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; dirty = true; }).observe(host);
+
+  new ResizeObserver(resize).observe(host);
+  resize();
+
+  window.SZPen = api;
+  document.dispatchEvent(new CustomEvent("sz:pen-ready"));
+}
+
+</script>
+</body>
+</html>
